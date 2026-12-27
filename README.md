@@ -4,12 +4,17 @@ Code and aggregated results for a study of dwellings that have no window on a si
 
 The calculation joins the windows of each dwelling by orientation (energy performance certificates in the national building database BDNB) with public maps of night road noise, estimates the night indoor temperature with windows open and closed, and compares ways of selecting road segments for a 5 dB noise reduction.
 
+![Overview: source data, the three groups of scripts, and one main result of each group](docs/overview.png)
+
+*Overview. Top: source data, which are not included. Middle: the three groups of scripts in `code/`. Bottom: one main result of each group, drawn from the files in `results/`. (1) Share of dwellings in which every side with a window is at 50 dB or more at night. (2) Reduction in dwellings that had no window on a quiet side before the noise reduction, mean of six cities, with 95% intervals. (3) The effect is the reduction in the estimated number of dwellings where occupants sleep with a window open on a side at 50 dB or more. The noise map of Rennes may leave out some streets with moderate traffic.*
+
 ## Contents
 
 | Folder or file | Content |
 |---|---|
 | `code/` | Python and C scripts. `run_all.sh` gives their order and arguments |
 | `results/` | Aggregated results (CSV). `results/README.md` lists the table or figure of the article that uses each file, the script that writes it, and the meaning of the columns |
+| `docs/overview.png` | The figure above, drawn by `code/overview.py` |
 | `DATA_SOURCES.md` | Source data: provider, license, and the file name expected by the scripts |
 | `requirements.txt` | Python packages |
 
@@ -27,6 +32,7 @@ Figures 2, 3 and 4 and Supplementary Figures S1, S3 and S4 can be drawn from `re
 python code/figs_misc_en.py results fig2 fig2.png
 python code/fig3_cooling_en.py results fig3.png
 python code/fig4_cities_en.py results fig4.png
+python code/overview.py results overview.png
 ```
 
 `python code/without_rennes.py results out.csv` makes Table S23 from the other result files.
