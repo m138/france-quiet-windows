@@ -8,13 +8,19 @@ The calculation joins the windows of each dwelling by orientation (energy perfor
 
 *Overview. Top: source data, which are not included. Middle: the three groups of scripts in `code/`. Bottom: one main result of each group, drawn from the files in `results/`. (1) Share of dwellings in which every side with a window is at 50 dB or more at night. (2) Reduction in dwellings that had no window on a quiet side before the noise reduction, mean of six cities, with 95% intervals. (3) The effect is the reduction in the estimated number of dwellings where occupants sleep with a window open on a side at 50 dB or more. The noise map of Rennes may leave out some streets with moderate traffic.*
 
+## Study cities
+
+<img src="docs/cities.png" width="520" alt="Map of France with the six study cities, colored by their use in the road ranking, and Paris as a reference">
+
+*Numbers and circle areas give the certificate records analyzed in each city (428,405 in total). Marseille is the municipality; the other five areas include the central municipality and the main adjacent municipalities. Paris was calculated in the same way but is a reference only, because its public noise map is limited to major roads. Country outlines: Natural Earth (public domain).*
+
 ## Contents
 
 | Folder or file | Content |
 |---|---|
 | `code/` | Python and C scripts. `run_all.sh` gives their order and arguments |
 | `results/` | Aggregated results (CSV). `results/README.md` lists the table or figure of the article that uses each file, the script that writes it, and the meaning of the columns |
-| `docs/overview.png` | The figure above, drawn by `code/overview.py` |
+| `docs/` | The two figures above, drawn by `code/overview.py` and `code/cities.py`, and the country outlines (`outline.csv`) |
 | `DATA_SOURCES.md` | Source data: provider, license, and the file name expected by the scripts |
 | `requirements.txt` | Python packages |
 
@@ -33,6 +39,7 @@ python code/figs_misc_en.py results fig2 fig2.png
 python code/fig3_cooling_en.py results fig3.png
 python code/fig4_cities_en.py results fig4.png
 python code/overview.py results overview.png
+python code/cities.py results docs/outline.csv cities.png
 ```
 
 `python code/without_rennes.py results out.csv` makes Table S23 from the other result files.
@@ -56,4 +63,4 @@ Samples and resampling use fixed seeds. With the package versions noted in `requ
 
 ## Citation
 
-See `CITATION.cff`.
+See `CITATION.cff`. DOI of the archived version: https://doi.org/10.5281/zenodo.25678938
