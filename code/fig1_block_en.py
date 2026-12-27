@@ -53,10 +53,14 @@ cbar([.015, ya + .045, .165, .012], ncm, nn, '$\\mathit{L}_{\\mathrm{night}}$ at
 fig.patches.append(plt.Rectangle((.27, .9705), .016, .015, transform=fig.transFigure, fc=(.80, .80, .80), ec='none')); fig.text(.291, .978, 'Noise not estimated', fontsize=7.5, va='center')
 U0_, V1_ = uu.min() - 8, vv.max() + 8
 def px(Pt): a1, a2, _ = proj(np.atleast_2d(Pt)); return (a1 - U0_) / 2, (V1_ - a2) / 2
-js0 = own[EX]; ge0 = shapely.union_all(Gs[js0]); h0 = max(H[j] for j in js0)
-for pg in shapely.get_parts(ge0):
-    rc = np.asarray(pg.exterior.coords); a_.plot(*px(np.c_[rc[:, :2], np.full(len(rc), h0)]), color='k', lw=1.1, zorder=5, solid_joinstyle='round')
-tx, ty = px([[ge0.centroid.x, ge0.centroid.y, h0]]); a_.annotate('b', (tx[0], ty[0]), xytext=(38, -46), textcoords='offset points', fontsize=8.5, fontweight='bold', fontfamily=FONT, ha='center', va='center', arrowprops=dict(arrowstyle='-', lw=.7, color='k', shrinkA=1, shrinkB=0), zorder=6)
+js0 = own[EX]; tips = []                                         # each outline is drawn at the roof height of its own block
+for j in js0:
+    print('outline', j, 'H', round(float(H[j]), 1), 'area', round(shapely.area(Gs[j])))
+    for pg in shapely.get_parts(shapely.simplify(Gs[j], .5)):
+        rc = np.asarray(pg.exterior.coords); rx, ry = px(np.c_[rc[:, :2], np.full(len(rc), H[j])]); a_.plot(rx, ry, color='k', lw=1.1, zorder=5, solid_joinstyle='round'); tips.append((rx, ry))
+ge0 = shapely.union_all(Gs[js0]); (bx_,), (by_,) = px([[ge0.centroid.x, ge0.centroid.y, max(H[j] for j in js0)]]); sc = I3.shape[1] / (wa * 7.2 * 72); bx_ += 55 * sc; by_ += 29 * sc   # position of the letter b (1 pt = sc pixels)
+a_.text(bx_, by_ + 2 * sc, 'b', fontsize=8.5, fontweight='bold', fontfamily=FONT, ha='center', va='top', zorder=6)
+for rx, ry in tips: i = np.argmin(np.hypot(rx - bx_, ry - by_)); a_.plot([bx_, rx[i]], [by_, ry[i]], color='k', lw=.7, zorder=6)     # to the corner of each outline nearest to the letter
 # b
 e = d[d.bg == EX]; Ae = A[e.index] > 0; quiet = np.where(np.isnan(N[e.index]), 999, N[e.index]) < 50; loud = (Ae & ~quiet).any(1); qt = (Ae & quiet).any(1); cnt = [(loud & ~qt).sum(), (loud & qt).sum(), (~loud & qt).sum()]; print('example', len(e), cnt, 'q>=50', (e.q >= 50).sum()); assert cnt[0] == (e.q >= 50).sum()
 js = own[EX]; ge = shapely.union_all(Gs[js]); ex, ey = ge.centroid.x, ge.centroid.y; b0, b1, b2, b3 = ge.bounds; r = max(b2 - b0, b3 - b1) / 2 + 9
@@ -84,7 +88,9 @@ c.add_collection(PolyCollection(polys(R[m]), facecolors='#efefef', edgecolors='n
 for j, g in enumerate(Gs): c.add_collection(PolyCollection(polys(g), facecolors=PU(pn(share[j])) if np.isfinite(share[j]) else 'white', edgecolors='#777777' if np.isfinite(share[j]) else '#c2c2c2', linewidths=.4, zorder=2, hatch=None if np.isfinite(share[j]) else '/////'))
 c.add_collection(PolyCollection(polys(Gs), facecolors='none', edgecolors='#777777', linewidths=.4, zorder=3))
 c.add_collection(PolyCollection(polys(ge), facecolors='none', edgecolors='k', linewidths=1.3, zorder=6)); print('share of b', [round(float(share[j]), 3) for j in js], cnt[0] / len(e)); assert all(abs(share[j] - cnt[0] / len(e)) < 1e-9 for j in js)
-c.annotate(f'b: {cnt[0]} of {len(e)} dwellings ({100 * cnt[0] / len(e):.0f}%)', (ge.bounds[2], ey), xytext=(-2, 24), textcoords='offset points', fontsize=7.5, va='center', ha='center', zorder=7, arrowprops=dict(arrowstyle='-', lw=.6, color='k', shrinkA=1, shrinkB=1), bbox=dict(fc='white', ec='none', pad=1, alpha=.9))
+parts = sorted(shapely.get_parts(ge), key=lambda g: -g.centroid.y); lx, ly = ge.bounds[2] - 2, ge.bounds[3] + 13; print('parts of b', len(parts))
+c.text(lx, ly, f'$\\mathbf{{b}}$: {cnt[0]} of {len(e)} dwellings ({100 * cnt[0] / len(e):.0f}%)', fontsize=7.5, va='center', ha='center', zorder=8, bbox=dict(fc='white', ec='none', pad=1, alpha=.9))
+for g in parts: v = np.asarray(g.exterior.coords); w = v[np.argmax(v[:, 0] + .5 * v[:, 1])]; c.plot([lx + 5, w[0]], [ly - 5.8, w[1]], color='k', lw=.6, zorder=7)     # from the upper right corner of each outline
 lab(yt, 'c', 'Dwellings without a window on a quiet side', .02); cbar([.03, .052, .17, .012], PU, pn, 'Share of dwellings (%)', [0, .5, 1], ['0', '50', '100'])
 fig.patches.append(plt.Rectangle((.225, .0505), .018, .015, transform=fig.transFigure, fc='white', ec='#c2c2c2', lw=.4, hatch='/////')); fig.text(.248, .058, 'Fewer than 5 records', fontsize=7.5, va='center')
 q = plan(.40); STY = [(U & L_, '#5b5b5b', None, 'Selected by both rankings'), (U & ~L_, '#1f5fbf', None, 'Equal-allocation\nranking only'), (~U & L_, '#f2a541', '////', 'Roadside-dwelling\nranking only'), (~U & ~L_, '#e6e6e6', None, 'Not selected')]
@@ -96,7 +102,7 @@ for lo, hi, col, t in ((50, 55, '#0e9384', 'Façades with\n50 ≤ $\\mathit{L}_{
     seg_ = shapely.line_merge(shapely.multilinestrings(shapely.linestrings(np.stack([(cc - tt).round(1), (cc + tt).round(1)], 1)))) ; [q.plot(*np.asarray(l.coords).T, color=col, lw=2, ls=ls, zorder=4, solid_capstyle='butt') for l in shapely.get_parts(seg_)]
     hs.append(Line2D([], [], color=col, lw=2, ls=ls, label=t))
 st_ = near[near.ln >= 50]; q.add_collection(PolyCollection(polys(ge), facecolors='none', edgecolors='k', linewidths=1.1, zorder=6))
-q.annotate('The street in front of\nbuilding b (about 56 dB)\nis not selected by the\nequal-allocation ranking', (st_.x.mean(), st_.y.max() + 8), xytext=(.772, .158), textcoords='figure fraction', fontsize=7.5, ha='left', va='top', zorder=9, arrowprops=dict(arrowstyle='-|>', lw=.7, color='k', mutation_scale=6, shrinkA=1, shrinkB=1), bbox=dict(fc='white', ec='none', pad=1.2, alpha=.92))
+q.annotate('The street in front of\nbuilding $\\mathbf{b}$ (about 56 dB)\nis not selected by the\nequal-allocation ranking', (st_.x.mean(), st_.y.max() + 8), xytext=(.772, .158), textcoords='figure fraction', fontsize=7.5, ha='left', va='top', zorder=9, arrowprops=dict(arrowstyle='-|>', lw=.7, color='k', mutation_scale=6, shrinkA=1, shrinkB=1), bbox=dict(fc='white', ec='none', pad=1.2, alpha=.92))
 lab(yt, 'd', 'Roads selected (10% of the public road network in Lyon)', .40); q.plot([cx + g1 - 60, cx + g1 - 10], [cy - g1 + 9] * 2, color='k', lw=1.5, zorder=8); q.text(cx + g1 - 35, cy - g1 + 13, '50 m', fontsize=7.5, ha='center', zorder=8, bbox=dict(fc='white', ec='none', pad=.6, alpha=.8))
 fig.legend(handles=hs, loc='upper left', bbox_to_anchor=(.765, .068 + size), handlelength=1.3, labelspacing=.7, borderpad=0)
 fig.savefig(OUT); print('saved', fig.get_size_inches())
