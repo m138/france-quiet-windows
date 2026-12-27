@@ -1,0 +1,22 @@
+case,source,nights,homes,extra,lo,hi,shut
+all,measured FE,150.0,27.0,-0.476,-0.78,-0.172,
+all,model,,,-0.494,,,-1.108
+flats,measured FE,89.0,15.0,-0.272,-0.604,0.061,
+flats,model,,,-0.494,,,-1.108
+gap under 8,measured FE,62.0,17.0,-0.626,-1.069,-0.183,
+gap under 8,model,,,-0.399,,,-1.291
+gap 8 or more,measured FE,49.0,14.0,-0.026,-0.586,0.533,
+gap 8 or more,model,,,-0.542,,,-1.117
+Jun-Jul,measured FE,124.0,21.0,-0.467,-0.807,-0.126,
+Jun-Jul,model,,,-0.505,,,-1.186
+Aug-Sep,measured FE,26.0,6.0,-0.506,-1.24,0.229,
+Aug-Sep,model,,,-0.459,,,-0.972
+23-1,measured FE,150.0,27.0,-0.237,-0.372,-0.102,
+23-1,model,,,-0.296,,,
+1-3,measured FE,150.0,27.0,-0.275,-0.409,-0.142,
+1-3,model,,,-0.121,,,
+3-5,measured FE,150.0,27.0,-0.129,-0.244,-0.014,
+3-5,model,,,-0.102,,,
+5-7,measured FE,150.0,27.0,0.165,-0.015,0.346,
+5-7,model,,,0.026,,,
+shut nights,measured pooled,,,,-0.757,-0.412,-0.584

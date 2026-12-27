@@ -1,0 +1,5 @@
+"""Outdoor night temperature and share of bedrooms with the window open 30 minutes or more at night (CNL1, May to September, dwellings without cooling). Uses the first part of traffic_window_cnl1.py. usage: window_temp_cnl1.py cnl1dir wxdir outdir"""
+import sys,os; B=os.path.dirname(os.path.abspath(__file__))+'/traffic_window_cnl1.py'; exec(open(B).read().split("print(S.groupby('tr')")[0]); 
+S['b']=pd.cut(S.tout,[0,12,14,16,18,30]); print(S.groupby('b',observed=True).night.agg(['mean','size']).round(3))
+m=smf.logit('night~tout+flat',S).fit(disp=0,cov_type='HC1'); print(m.params.round(3).to_dict(),m.conf_int().round(3).to_dict()); m2=smf.logit('night~tout',S).fit(disp=0); print('tout only',m2.params.round(3).to_dict(),m2.conf_int().round(3).values.tolist()); 
+import numpy as np; r=pd.DataFrame([dict(tout=t,open_pct=100/(1+np.exp(-(m2.params.Intercept+m2.params.tout*t))),campagna_night=100/(1+np.exp(-(-2.05+.15*t-.001*t*t)))) for t in (12,15,18,20,22,25)]).round(1); r['homes']=len(S); r['slope'],r['slope_lo'],r['slope_hi']=m2.params.tout,*m2.conf_int().loc['tout']; print(r.to_string()); r.round(3).to_csv(O+'/window_temp_cnl1.csv',index=False)

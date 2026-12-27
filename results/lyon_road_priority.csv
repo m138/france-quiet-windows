@@ -1,0 +1,17 @@
+rank,share,km,pct,drop_pt,improved_dwellings,per_km,share_le30_of_length,overlap_with_loudest,share_of_full_effect
+loudest road (emission per m),0.05,108.4,18.81,0.41,1774.53,16.37,0.39,100.0,3.2
+loudest road (emission per m),0.1,217.76,17.74,1.47,5953.21,27.34,10.25,100.0,11.6
+loudest road (emission per m),0.2,435.3,15.32,3.9,15737.26,36.15,22.62,100.0,30.7
+dwellings along road per km,0.05,108.78,16.09,3.13,11989.12,110.21,91.1,0.0,24.6
+dwellings along road per km,0.1,217.76,14.01,5.2,19523.44,89.66,89.95,3.57,40.9
+dwellings along road per km,0.2,435.43,10.67,8.54,32389.07,74.38,87.15,12.91,67.2
+dwellings with a wall >=60 dB per km,0.05,108.83,17.06,2.16,8261.31,75.91,75.36,1.96,17.0
+dwellings with a wall >=60 dB per km,0.1,217.52,16.73,2.49,9606.17,44.16,53.21,25.29,19.6
+dwellings with a wall >=60 dB per km,0.2,435.43,15.55,3.67,14060.09,32.29,56.8,29.99,28.9
+dwellings that can regain a quiet window per km,0.05,108.85,12.01,7.2,28604.04,262.78,77.9,2.25,56.7
+dwellings that can regain a quiet window per km,0.1,217.66,9.25,9.97,38628.87,177.47,74.54,11.58,78.5
+dwellings that can regain a quiet window per km,0.2,435.52,7.1,12.12,46181.86,106.04,69.18,34.02,95.4
+random,0.05,108.87,18.62,0.6,2267.0,20.82,58.22,6.03,4.7
+random,0.1,217.74,17.79,1.43,5568.66,25.57,62.25,10.12,11.3
+random,0.2,435.47,16.46,2.75,10225.79,23.48,62.57,19.62,21.7
+all public roads,1.0,2177.61,6.51,12.7,48093.26,22.09,61.63,,100.0

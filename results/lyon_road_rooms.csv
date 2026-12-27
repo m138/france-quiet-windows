@@ -1,0 +1,29 @@
+metric,rank,now,after,change_affected,share_of_full,lo,hi
+"night mean temperature, heatwave",loudest,31.207,31.193,0.038,8.685,5.689,12.472
+"night mean temperature, heatwave",along,31.207,31.147,0.157,35.289,30.997,39.678
+"night mean temperature, heatwave",wall60,31.207,31.179,0.078,16.531,12.551,20.047
+"night mean temperature, heatwave",regain,31.207,31.094,0.352,66.166,60.976,71.171
+"night mean temperature, heatwave",heat,31.207,31.095,0.347,65.936,61.047,70.344
+"night mean temperature, heatwave",bldg,31.207,31.162,0.154,26.343,21.303,31.062
+"night mean temperature, heatwave",all,31.207,31.037,0.455,100.0,100.0,100.0
+"degree-hours above 28C, heatwave nights",loudest,421.041,419.281,4.565,8.729,5.723,12.413
+"degree-hours above 28C, heatwave nights",along,421.041,414.021,18.679,34.826,30.541,39.225
+"degree-hours above 28C, heatwave nights",wall60,421.041,417.712,9.498,16.513,12.556,19.945
+"degree-hours above 28C, heatwave nights",regain,421.041,407.697,42.204,66.201,60.769,71.251
+"degree-hours above 28C, heatwave nights",heat,421.041,407.79,41.457,65.74,60.744,70.439
+"degree-hours above 28C, heatwave nights",bldg,421.041,415.773,18.452,26.133,21.066,30.873
+"degree-hours above 28C, heatwave nights",all,421.041,400.884,54.648,100.0,100.0,100.0
+"degree-hours above 26C, summer nights",loudest,2651.944,2642.855,23.316,8.927,5.881,12.711
+"degree-hours above 26C, summer nights",along,2651.944,2616.07,94.992,35.234,31.129,39.51
+"degree-hours above 26C, summer nights",wall60,2651.944,2635.217,46.48,16.429,12.596,19.871
+"degree-hours above 26C, summer nights",regain,2651.944,2584.362,212.296,66.376,60.996,71.273
+"degree-hours above 26C, summer nights",heat,2651.944,2584.765,208.559,65.981,60.945,70.593
+"degree-hours above 26C, summer nights",bldg,2651.944,2625.539,91.336,25.934,20.981,30.783
+"degree-hours above 26C, summer nights",all,2651.944,2550.127,275.203,100.0,100.0,100.0
+hours with an open quiet window,loudest,6.463,6.587,-0.646,12.255,7.087,17.512
+hours with an open quiet window,along,6.463,6.862,-2.078,39.4,32.799,46.873
+hours with an open quiet window,wall60,6.463,6.646,-0.951,18.039,11.934,23.554
+hours with an open quiet window,regain,6.463,7.278,-4.244,80.459,74.684,85.936
+hours with an open quiet window,heat,6.463,7.246,-4.076,77.279,70.28,83.002
+hours with an open quiet window,bldg,6.463,6.849,-2.011,38.12,30.986,45.519
+hours with an open quiet window,all,6.463,7.476,-5.275,100.0,100.0,100.0

@@ -1,0 +1,13 @@
+city,daily_traffic,segments,share_50dB_or_more
+toulouse,"1,000 or less",725,49.2
+toulouse,"1,000-2,000",393,75.3
+toulouse,"2,000-3,500",358,90.8
+toulouse,"3,500-5,000",246,95.9
+marseille,"1,000 or less",320,58.4
+marseille,"1,000-2,000",486,55.6
+marseille,"2,000-3,500",1045,83.7
+marseille,"3,500-5,000",1315,98.9
+rennes,"1,000 or less",387,10.9
+rennes,"1,000-2,000",198,21.7
+rennes,"2,000-3,500",180,33.9
+rennes,"3,500-5,000",125,62.4

@@ -1,0 +1,4 @@
+"""Hourly difference in noise (dB) from the nighttime mean (22:00-06:00), from the hourly traffic in Paris. The time stamp is the end of the hour, so it is moved back by one hour. Changes in heavy vehicles and speed are not included. usage: hour_profile.py outdir"""
+import sys,numpy as np,pandas as pd
+D=pd.read_parquet('data/paris_hourly.parquet'); D=D[D.n>=40].copy(); D['h']=(D.h-1)%24; P=D.pivot_table(index='iu_ac',columns='h',values='q').dropna(); P=P[P.mean(axis=1)>10]; N=[22,23,0,1,2,3,4,5]; X=10*np.log10(P[[20,21]+N+[6,7]].clip(lower=.5).div(P[N].mean(axis=1),axis=0)); day=P.sum(axis=1)
+T=X.quantile([.25,.5,.75]).T.round(2); T.columns=['p25','median','p75']; T['lt5000']=X[day<5000].median(); T['ge10000']=X[day>=10000].median(); T.index.name='hour_start'; T=T.round(2); T.to_csv(sys.argv[1]+'/hour_profile_paris.csv'); print(len(P),'streets'); print(T.to_string()); print('night share of day',((P[N].sum(axis=1))/day).median().round(3))

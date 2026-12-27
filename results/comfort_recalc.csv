@@ -1,0 +1,29 @@
+city,case,n,all50,all55
+lille,official good,6289.0,15.0,3.5
+lille,strict,2388.0,8.7,1.1
+lille,free,4368.0,8.8,1.2
+lille,agreement: official good that also meet recalculated rules,6289.0,41.1,
+strasbourg,official good,9626.0,18.3,4.0
+strasbourg,strict,6225.0,18.7,3.5
+strasbourg,free,11942.0,19.0,3.6
+strasbourg,agreement: official good that also meet recalculated rules,9626.0,81.3,
+rennes,official good,7836.0,6.9,2.1
+rennes,strict,7016.0,6.0,1.6
+rennes,free,10336.0,5.6,1.5
+rennes,agreement: official good that also meet recalculated rules,7836.0,90.5,
+lyon,official good,27166.0,10.5,2.3
+lyon,strict,23117.0,9.0,1.6
+lyon,free,30456.0,9.2,1.6
+lyon,agreement: official good that also meet recalculated rules,27166.0,86.8,
+toulouse,official good,11101.0,27.8,8.7
+toulouse,strict,9320.0,26.8,7.9
+toulouse,free,13347.0,27.1,7.9
+toulouse,agreement: official good that also meet recalculated rules,11101.0,86.0,
+marseille,official good,10778.0,20.2,3.2
+marseille,strict,9770.0,19.5,2.8
+marseille,free,13019.0,19.8,2.7
+marseille,agreement: official good that also meet recalculated rules,10778.0,91.3,
+mean of 6,official good,12132.7,16.5,4.0
+mean of 6,strict,9639.3,14.8,3.1
+mean of 6,free,13911.3,14.9,3.1
+mean of 6,agreement: official good that also meet recalculated rules,12132.7,79.5,

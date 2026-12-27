@@ -1,0 +1,11 @@
+"""Summary of rooms_years.py with the same weights as cut_summary.py. Dwellings concerned: those without a window on a quiet side at present. usage: years_summary.py indir outdir -> years_by_city.csv, years_summary.csv"""
+import sys,os,glob,numpy as np,pandas as pd; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from base import *
+I,O=sys.argv[1:3]; BN={c:np.array([-99,50,51,52,53,55,60,999.] if c=='lyon' else [-99,50,55,60,999.]) for c in C}; PP={}
+for c in C: D,A,N,W=load(c,'cont' if c=='lyon' else 'band'); PP[c]=np.histogram(quietest(A,N),BN[c])[0]/len(N)
+M=['hw_mean','hw_out_mean','hw_dh28','su_mean','su_out_mean','su_dh26','su_lost26']; o=[]
+for f in [p for p in sorted(glob.glob(f'{I}/*.parquet')) if p.split('/')[-1].split('_')[0] in C]:
+    R=pd.read_parquet(f); c,y=R.city.iloc[0],int(R.year.iloc[0]); n=len(R)//R.sc.nunique(); R['i']=np.tile(np.arange(n),R.sc.nunique()); x=R.pivot(index='i',columns='sc',values=M); q=R.qmin.values[:n]; k=np.digitize(q,BN[c])-1; s=np.bincount(k,minlength=len(BN[c])-1)/n; w=(PP[c]/np.where(s>0,s,1))[k]; a=q>=50
+    m=lambda v,sc,z=a:np.average(x[(v,sc)][z],weights=w[z]); al=np.ones(n,bool); r=dict(city=c,year=y,n=int(a.sum()),out_hot=m('hw_out_mean','open'),out_summer=m('su_out_mean','open'),shut_hot=m('hw_mean','shut'))
+    for p,v in (('hot','hw_mean'),('summer','su_mean')): L=m(v,'shut')-m(v,'open'); r[f'lost_{p}'],r[f'gain5_{p}'],r[f'gain10_{p}']=L,m(v,'shut')-m(v,'n5'),m(v,'shut')-m(v,'n10'); r[f'rec5_{p}']=100*r[f'gain5_{p}']/L
+    r['dh28_hot_shut'],r['dh28_hot_n5']=m('hw_dh28','shut'),m('hw_dh28','n5'); r['lost_hours_all']=m('su_lost26','n0',al); r['lost_hours_all_n5']=m('su_lost26','n5',al); o.append(r)
+T=pd.DataFrame(o); T.round(3).to_csv(O+'/years_by_city.csv',index=False); assert (T.groupby('year').city.nunique()==len(C)).all(),T.groupby('year').size(); Y=T.groupby('year').mean(numeric_only=True); Y.loc['mean 2019-2026']=Y.mean(); Y.loc['min'],Y.loc['max']=Y.iloc[:8].min(),Y.iloc[:8].max(); Y.round(3).to_csv(O+'/years_summary.csv'); pd.set_option('display.width',250); pd.set_option('display.max_columns',40); print(Y.round(2).to_string()); print(T.pivot(index='city',columns='year',values='lost_hot').round(2)); print(T.pivot(index='city',columns='year',values='rec5_hot').round(0)); print(T[['out_hot','lost_hot','gain5_hot']].corr().round(2))

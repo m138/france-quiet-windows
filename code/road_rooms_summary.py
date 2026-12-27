@@ -1,0 +1,9 @@
+"""Lyon: effect on room temperature by method of road selection (output of rooms_road.py). The effect of a 5 dB reduction on all public roads is 100%. Weighted mean of all dwellings; intervals from 300 resamplings of buildings. usage: road_rooms_summary.py outdir"""
+import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from base import *
+O=sys.argv[1]; R=pd.read_parquet('data/road/lyon_road_rooms.parquet'); SC=list(R.sc.unique()); n=len(R)//len(SC); q=R.iloc[:n].reset_index(drop=True); BN=np.array([-99,50,51,52,53,55,60,999.]); D,A,N,W0=load('lyon','cont'); q0=quietest(A,N); pp=np.histogram(q0,BN)[0]/len(q0); k=np.digitize(q.qmin.values,BN)-1; sf=np.bincount(k,minlength=len(pp))/n; w=(pp/np.where(sf>0,sf,1))[k]; b=pd.factorize(q.bg)[0]; nb=b.max()+1; ix=[np.random.default_rng(j).integers(0,nb,nb) for j in range(300)]; r=[]; a=q.qmin.values>=50
+for met,lab in (('hw_mean','night mean temperature, heatwave'),('hw_dh28','degree-hours above 28C, heatwave nights'),('su_dh26','degree-hours above 26C, summer nights'),('open_h','hours with an open quiet window')):
+    X={s:R[R.sc==s][met].values for s in SC}; full=np.bincount(b,w*(X['now']-X['all']),nb)*(-1 if met=='open_h' else 1)
+    for s in SC:
+        if s in ('open','shut','now'): continue
+        g=np.bincount(b,w*(X['now']-X[s]),nb)*(-1 if met=='open_h' else 1); bs=[g[i].sum()/full[i].sum() for i in ix]; r.append(dict(metric=lab,rank=s,now=np.average(X['now'],weights=w),after=np.average(X[s],weights=w),change_affected=np.average((X['now']-X[s])[a],weights=w[a]),share_of_full=100*g.sum()/full.sum(),lo=100*np.percentile(bs,2.5),hi=100*np.percentile(bs,97.5)))
+T=pd.DataFrame(r).round(3); T.to_csv(O+'/lyon_road_rooms.csv',index=False); pd.set_option('display.width',200); print(n,'dwellings, affected',a.sum()); print(T.to_string(index=False))

@@ -1,0 +1,31 @@
+city,case,n,bldg,all50,cut5
+lille,current,47825.0,4531.0,19.04,5.15
+lille,no removal,52957.0,4531.0,18.93,5.11
+lille,weighted by registered dwellings,47697.0,4518.0,18.91,4.3
+lille,"same buildings, unweighted",47697.0,4518.0,19.04,5.14
+strasbourg,current,45239.0,4049.0,23.15,7.45
+strasbourg,no removal,51151.0,4049.0,23.45,7.84
+strasbourg,weighted by registered dwellings,45194.0,4044.0,23.6,7.14
+strasbourg,"same buildings, unweighted",45194.0,4044.0,23.14,7.44
+rennes,current,37786.0,3204.0,12.34,5.58
+rennes,no removal,40455.0,3204.0,12.58,5.58
+rennes,weighted by registered dwellings,37754.0,3199.0,11.81,5.11
+rennes,"same buildings, unweighted",37754.0,3199.0,12.34,5.58
+lyon,current,141237.0,11598.0,18.41,6.58
+lyon,no removal,162769.0,11599.0,17.86,6.32
+lyon,weighted by registered dwellings,141150.0,11590.0,18.15,6.25
+lyon,"same buildings, unweighted",141150.0,11590.0,18.41,6.58
+lyon,floor text also used,148529.0,11598.0,18.31,6.5
+toulouse,current,87964.0,6368.0,33.03,13.0
+toulouse,no removal,94733.0,6369.0,32.94,13.29
+toulouse,weighted by registered dwellings,87861.0,6360.0,33.91,13.73
+toulouse,"same buildings, unweighted",87861.0,6360.0,33.06,13.01
+marseille,current,68354.0,6057.0,26.56,8.48
+marseille,no removal,75494.0,6057.0,26.63,8.33
+marseille,weighted by registered dwellings,68195.0,6048.0,25.31,7.49
+marseille,"same buildings, unweighted",68195.0,6048.0,26.55,8.49
+mean of 6,current,71400.83,5967.83,22.09,7.7
+mean of 6,no removal,79593.17,5968.17,22.06,7.74
+mean of 6,weighted by registered dwellings,71308.5,5959.83,21.95,7.34
+mean of 6,"same buildings, unweighted",71308.5,5959.83,22.09,7.71
+mean of 6,floor text also used,148529.0,11598.0,18.31,6.5

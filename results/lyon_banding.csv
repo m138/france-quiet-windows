@@ -1,0 +1,13 @@
+case,n,all50,cut5
+continuous map,141237,19.22,6.32
+"continuous, <50 set to 47.5",141237,19.45,6.39
+"continuous map cut into 5 dB bands, <50 = 40",141237,18.09,6.57
+"continuous map cut into 5 dB bands, <50 = 42.5",141237,18.41,6.58
+"continuous map cut into 5 dB bands, <50 = 45",141237,20.02,6.68
+"continuous map cut into 5 dB bands, <50 = 47.5",141237,21.85,6.76
+"continuous map cut into 5 dB bands, <50 = 49",141237,25.32,6.9
+"public 5 dB band map, <50 = 40",141237,18.09,6.57
+"public 5 dB band map, <50 = 42.5",141237,18.41,6.58
+"public 5 dB band map, <50 = 45",141237,20.02,6.68
+"public 5 dB band map, <50 = 47.5",141237,21.85,6.76
+"public 5 dB band map, <50 = 49",141237,25.32,6.9

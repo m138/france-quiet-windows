@@ -1,0 +1,22 @@
+sample,model,nights,homes,b,lo,hi
+diary: someone slept in the room,pooled,290,73,1.11,0.75,1.47
+diary: someone slept in the room,"pooled, switching",125,25,0.55,0.22,0.88
+diary: someone slept in the room,home FE,125,25,0.42,0.09,0.75
+"diary, flats",pooled,146,35,0.83,0.51,1.16
+"diary, flats","pooled, switching",76,15,0.42,0.03,0.81
+"diary, flats",home FE,76,15,0.33,-0.05,0.71
+"diary, same number of sleepers",pooled,275,72,1.14,0.77,1.51
+"diary, same number of sleepers","pooled, switching",115,23,0.58,0.22,0.94
+"diary, same number of sleepers",home FE,115,23,0.45,0.1,0.79
+"dose, all",pooled,344,81,0.8,0.53,1.06
+"dose, all","pooled, switching",150,27,0.67,0.4,0.94
+"dose, all",home FE,344,81,0.51,0.28,0.74
+"dose, diary",pooled,290,73,0.86,0.57,1.14
+"dose, diary","pooled, switching",125,25,0.68,0.38,0.98
+"dose, diary",home FE,290,73,0.52,0.24,0.8
+"dose, flats",pooled,183,40,0.7,0.4,1.0
+"dose, flats","pooled, switching",89,15,0.49,0.19,0.78
+"dose, flats",home FE,183,40,0.37,0.08,0.66
+"dose, diary flats",pooled,146,35,0.76,0.53,0.98
+"dose, diary flats","pooled, switching",76,15,0.54,0.2,0.87
+"dose, diary flats",home FE,146,35,0.44,0.1,0.78

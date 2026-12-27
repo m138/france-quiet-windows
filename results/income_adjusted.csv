@@ -1,0 +1,9 @@
+model,contrast,diff,lo,hi
+city only,richest fifth minus poorest fifth,-7.9,-11.1,-4.7
+"city, area, period, social housing, number of window sides",richest fifth minus poorest fifth,-8.1,-11.3,-4.9
+lille: adjusted,richest fifth minus poorest fifth,-9.6,-17.7,-1.5
+lyon: adjusted,richest fifth minus poorest fifth,-3.2,-8.0,1.5
+marseille: adjusted,richest fifth minus poorest fifth,-20.7,-29.4,-11.9
+rennes: adjusted,richest fifth minus poorest fifth,-6.1,-15.7,3.5
+strasbourg: adjusted,richest fifth minus poorest fifth,-2.5,-10.6,5.7
+toulouse: adjusted,richest fifth minus poorest fifth,-4.8,-12.0,2.3

@@ -1,0 +1,55 @@
+city,map,cut,group,share_of_all,n,improved,lo,hi,improved_pt
+lille,band,0,building has quiet side,12.0,5747.0,0.0,0.0,0.0,0.0
+lille,band,0,building has no quiet side,7.0,3357.0,0.0,0.0,0.0,0.0
+lille,band,5,building has quiet side,12.0,5747.0,74.6,72.1,77.4,9.0
+lille,band,5,building has no quiet side,7.0,3357.0,70.2,63.5,75.9,4.9
+lille,band,10,building has quiet side,12.0,5747.0,97.8,96.8,98.7,11.8
+lille,band,10,building has no quiet side,7.0,3357.0,94.1,90.3,96.6,6.6
+strasbourg,band,0,building has quiet side,12.3,5559.0,0.0,0.0,0.0,0.0
+strasbourg,band,0,building has no quiet side,10.9,4912.0,0.0,0.0,0.0,0.0
+strasbourg,band,5,building has quiet side,12.3,5559.0,69.7,65.8,73.3,8.6
+strasbourg,band,5,building has no quiet side,10.9,4912.0,65.7,60.8,70.7,7.1
+strasbourg,band,10,building has quiet side,12.3,5559.0,93.2,91.1,95.0,11.5
+strasbourg,band,10,building has no quiet side,10.9,4912.0,94.8,92.9,96.5,10.3
+rennes,band,0,building has quiet side,9.5,3585.0,0.0,0.0,0.0,0.0
+rennes,band,0,building has no quiet side,2.8,1076.0,0.0,0.0,0.0,0.0
+rennes,band,5,building has quiet side,9.5,3585.0,53.8,48.5,58.2,5.1
+rennes,band,5,building has no quiet side,2.8,1076.0,58.2,48.8,66.2,1.7
+rennes,band,10,building has quiet side,9.5,3585.0,92.2,90.0,94.7,8.8
+rennes,band,10,building has no quiet side,2.8,1076.0,93.0,89.4,96.2,2.6
+lyon,band,0,building has quiet side,13.6,19162.0,0.0,0.0,0.0,0.0
+lyon,band,0,building has no quiet side,4.8,6841.0,0.0,0.0,0.0,0.0
+lyon,band,5,building has quiet side,13.6,19162.0,64.9,63.1,66.8,8.8
+lyon,band,5,building has no quiet side,4.8,6841.0,62.6,58.2,66.7,3.0
+lyon,band,10,building has quiet side,13.6,19162.0,92.4,91.5,93.4,12.5
+lyon,band,10,building has no quiet side,4.8,6841.0,91.2,89.0,92.9,4.4
+toulouse,band,0,building has quiet side,12.9,11379.0,0.0,0.0,0.0,0.0
+toulouse,band,0,building has no quiet side,20.1,17675.0,0.0,0.0,0.0,0.0
+toulouse,band,5,building has quiet side,12.9,11379.0,69.9,66.3,72.5,9.0
+toulouse,band,5,building has no quiet side,20.1,17675.0,54.7,52.0,57.7,11.0
+toulouse,band,10,building has quiet side,12.9,11379.0,92.2,90.8,93.9,11.9
+toulouse,band,10,building has no quiet side,20.1,17675.0,84.0,82.3,85.7,16.9
+marseille,band,0,building has quiet side,9.5,6524.0,0.0,0.0,0.0,0.0
+marseille,band,0,building has no quiet side,17.0,11634.0,0.0,0.0,0.0,0.0
+marseille,band,5,building has quiet side,9.5,6524.0,65.3,62.2,68.8,6.2
+marseille,band,5,building has no quiet side,17.0,11634.0,69.7,67.0,72.2,11.9
+marseille,band,10,building has quiet side,9.5,6524.0,95.7,94.2,96.8,9.1
+marseille,band,10,building has no quiet side,17.0,11634.0,95.7,94.7,96.5,16.3
+lyon,cont,0,building has quiet side,13.9,19694.0,0.0,0.0,0.0,0.0
+lyon,cont,0,building has no quiet side,5.3,7447.0,0.0,0.0,0.0,0.0
+lyon,cont,1,building has quiet side,13.9,19694.0,22.7,20.9,24.5,3.2
+lyon,cont,1,building has no quiet side,5.3,7447.0,17.4,14.4,20.8,0.9
+lyon,cont,2,building has quiet side,13.9,19694.0,39.4,37.4,41.6,5.5
+lyon,cont,2,building has no quiet side,5.3,7447.0,35.7,31.9,39.7,1.9
+lyon,cont,3,building has quiet side,13.9,19694.0,51.0,48.9,52.9,7.1
+lyon,cont,3,building has no quiet side,5.3,7447.0,48.7,45.2,53.0,2.6
+lyon,cont,5,building has quiet side,13.9,19694.0,67.1,64.8,68.6,9.4
+lyon,cont,5,building has no quiet side,5.3,7447.0,67.3,64.0,71.3,3.5
+lyon,cont,10,building has quiet side,13.9,19694.0,94.5,93.7,95.2,13.2
+lyon,cont,10,building has no quiet side,5.3,7447.0,93.6,92.3,95.2,4.9
+mean of 6,band,0,building has quiet side,11.6,8659.3,0.0,0.0,0.0,0.0
+mean of 6,band,0,building has no quiet side,10.4,7582.5,0.0,0.0,0.0,0.0
+mean of 6,band,5,building has quiet side,11.6,8659.3,66.3,63.0,69.5,7.8
+mean of 6,band,5,building has no quiet side,10.4,7582.5,63.5,58.4,68.2,6.6
+mean of 6,band,10,building has quiet side,11.6,8659.3,93.9,92.4,95.4,10.9
+mean of 6,band,10,building has no quiet side,10.4,7582.5,92.1,89.8,94.1,9.5

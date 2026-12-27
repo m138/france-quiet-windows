@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or the results, please cite it as below."
+title: "france-quiet-windows: code and aggregated results on windows, night road noise and passive cooling in apartments of six French cities"
+authors:
+  - family-names: Matsushita
+    given-names: Daisuke
+    orcid: "https://orcid.org/0000-0002-6765-9366"
+license: MIT
+repository-code: "https://github.com/m138/france-quiet-windows"
+version: "1.0.0"
+date-released: "2026-12-27"

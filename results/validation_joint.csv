@@ -1,0 +1,4 @@
+structure,target,opening,shut,heatwave_loss
+mass2,0.48,0.062,-0.712,0.747
+ach025_mass2,0.48,0.057,-0.574,0.854
+ach025_mass3,0.48,0.064,-0.448,0.714

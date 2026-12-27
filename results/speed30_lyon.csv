@@ -1,0 +1,14 @@
+case,pct,lo,hi,mean_drop_on_affected_windows
+now,19.2,,,
+50to30_3dB,17.6,16.8,18.3,0.7
+50to30_2.5dB,17.8,17.1,18.6,0.6
+50to30_surface_5dB,16.9,16.1,17.6,1.1
+loudest20pct_of_50_5dB,18.2,17.4,19.0,0.5
+over50_surface_3dB,18.9,18.2,19.7,0.1
+50to30_3dB+over50_3dB,17.2,16.5,18.0,0.8
+now_le30_3dB,11.6,10.9,12.2,2.0
+all_le50_3dB,10.1,9.6,10.7,2.8
+all_le50_5dB,7.0,6.6,7.4,4.6
+uniform 2.5 dB,10.5,,,
+uniform 3 dB,9.5,,,
+uniform 5 dB,6.3,,,
