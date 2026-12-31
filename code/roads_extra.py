@@ -11,7 +11,7 @@ if CITY=='lyon':
     J=json.load(open('data/floor/pvochausseetrottoir.json'))['features']; G=np.array([shapely.geometry.shape(f['geometry']) if f['geometry'] else None for f in J],object); bx=shapely.box(np.floor(P0.x.min())-350,P0.y.min()-350,P0.x.max()+350,np.ceil(P0.y.max())+350); k=~shapely.is_missing(G); k&=shapely.intersects(G,bx); pr=pd.DataFrame([f['properties'] for f in J])[k].domanialite.values=='Privé'
 else: pr=~pd.read_parquet(WD+'seg.parquet')['pub'].values
 nR=len(pr); Ls=np.bincount(seg,minlength=nR)*.01; pub=~pr&(Ls>0); lm=np.maximum(Ls,.005); tot=Ls[pub].sum()
-subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',PM+'/adj.c','-o','work/toulouse/adj.so','-lm'],check=True); LB=ctypes.CDLL('work/toulouse/adj.so'); d=ctypes.c_double; p=lambda a:None if a is None else a.ctypes.data_as(ctypes.c_void_p)
+subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',PM+'/adj.c','-o','work/adj_ext_'+CITY+'.so','-lm'],check=True); LB=ctypes.CDLL('work/adj_ext_'+CITY+'.so'); d=ctypes.c_double; p=lambda a:None if a is None else a.ctypes.data_as(ctypes.c_void_p)
 gs=50.; gx0,gy0=S.x.min(),S.y.min(); cx=((S.x-gx0)/gs).astype(int).values; cy=((S.y-gy0)/gs).astype(int).values; gx,gy=cx.max()+1,cy.max()+1; c=cy*gx+cx; od=np.argsort(c,kind='stable').astype('int32'); c0=np.r_[0,np.cumsum(np.bincount(c,minlength=gx*gy))].astype('int32'); sx,sy=S.x.values.copy(),S.y.values.copy(); base=S.w.values
 D,A,N,Wl=load(CITY,MODE); g=A>0; q0=quietest(A,N); nl=pd.to_numeric(pd.read_parquet(f'data/extraM/bg_{DEP}.parquet').nb_log.reindex(D.bg),errors='coerce').values; kk=D.groupby('bg').bg.transform('size').values; wt=np.where(nl>=kk,nl/kk,1.)
 F=P0[['bg','w','naz']].copy(); F['n']=lev(CITY,MODE); F['q']=np.round(F.naz/90).astype(int)%4; use=(F.n.notna()&F.bg.isin(D.bg)).values; x=(P0.x+2*P0.nx).values[use].copy(); yy=(P0.y+2*P0.ny).values[use].copy(); X=F[use].reset_index(drop=True); gb=X.groupby(['bg','q'],sort=False); f=gb.ngroup().values; nf=f.max()+1; wf=np.bincount(f,X.w); fk=pd.Series(f).groupby([X.bg,X.q]).first(); e0=10**(X.n.values/10)*X.w.values
@@ -35,17 +35,21 @@ def nd_for(T):
     inT=lambda L:(L>=T)&(L<T+5); ma=inT(FL); mk=g&~np.isnan(fi)&inT(NOW)
     return np.bincount(FM[ma].astype(int),np.repeat(bw/FN,4).reshape(-1,4)[ma],minlength=nf),np.bincount(fi[mk].astype(int),(wt[:,None]*ash)[mk],minlength=nf)
 def faces_of(E,E0b): Lf=10*np.log10(np.bincount(f,e0*np.where(E0b>0,E/np.maximum(E0b,1e-30),1.),minlength=nf)/wf); return np.where(g,Lf[np.nan_to_num(fi).astype(int)],999.)
+fL0=10*np.log10(Ef/wf); near_u=pd.DataFrame(dict(bg=X.bg.values,L=fL0[f],s=np.where(np.isfinite(dd),seg[np.minimum(ii,len(seg)-1)],-1))).query('s>=0')
+def noisy_road(lo,hi=999.):
+    """registered dwellings in buildings with a façade orientation at lo dB or more (and below hi) whose nearest road within 30 m is the segment, per length; segments with no such dwellings follow in the order of roadside dwellings"""
+    v=near_u[(near_u.L>=lo)&(near_u.L<hi)][['bg','s']].drop_duplicates(); a=np.bincount(v.s,v.bg.map(bgw).values,nR)/lm; b=near/lm; return a+1e-9*b/b.max()
 TS=[45.,50.,55.,60.] if CITY=='lyon' else [50.,55.,60.]; SEL={('along',0.):pick(near/lm,.1),('all',0.):pub}
-for T in TS: u,a=nd_for(T); SEL['uniform',T]=pick(restore_nd(u)/lm,.1); SEL['allwin',T]=pick(restore_nd(a)/lm,.1)
+for T in TS: u,a=nd_for(T); SEL['uniform',T]=pick(restore_nd(u)/lm,.1); SEL['allwin',T]=pick(restore_nd(a)/lm,.1); SEL['noisy',T]=pick(noisy_road(T),.1); SEL['band',T]=pick(noisy_road(T,T+5),.1)
 ks=list(SEL); E=prop(np.column_stack([base*10**(-.5*SEL[k][seg]) for k in ks])); NNs={k:faces_of(E[:,j],E0) for j,k in enumerate(ks)}; print('selections done',flush=True)
 ix=[np.random.default_rng(j).integers(0,len(bu),len(bu)) for j in range(1000)]; pc=lambda v:np.percentile(v,[2.5,97.5]); r=[]; ab=[]
 for T in TS:
     Q0=ropen(NOW,T); XB={k:dict(noisy_open=np.bincount(bc,wt*(Q0-ropen(NNs[k],T))),regain=np.bincount(bc,wt*((q0>=T)&(NNs[k].min(1)<T)))) for k in ks}
     for m_ in ('noisy_open','regain'):
-        fu=XB['all',0.][m_]; fb=np.array([fu[i].sum() for i in ix]); bsa=100*np.array([XB['along',0.][m_][i].sum() for i in ix])/fb; before=(wt*Q0).sum() if m_=='noisy_open' else (wt*(q0>=T)).sum()
-        for name,k,rt in [('along',('along',0.),'-')]+[(n,(n,t),lab) for n in ('uniform','allwin') for t,lab in ((T,'own'),(50.,'50'))]:
+        fu=XB['all',0.][m_]; fb=np.array([fu[i].sum() for i in ix]); bsa=100*np.array([XB['along',0.][m_][i].sum() for i in ix])/fb; bsn=100*np.array([XB['noisy',T][m_][i].sum() for i in ix])/fb; before=(wt*Q0).sum() if m_=='noisy_open' else (wt*(q0>=T)).sum()
+        for name,k,rt in [('along',('along',0.),'-')]+[(n,(n,t),lab) for n in ('uniform','allwin','noisy','band') for t,lab in ((T,'own'),(50.,'50'))]:
             v=XB[k][m_]; b=100*np.array([v[i].sum() for i in ix])/fb; lo,hi=pc(b); dlo,dhi=pc(b-bsa)
-            r.append(dict(city=CITY,T=T,metric=m_,rank=name,rankT=rt,share=100*v.sum()/fu.sum(),lo=lo,hi=hi,minus_along=100*(v.sum()-XB['along',0.][m_].sum())/fu.sum(),d_lo=dlo,d_hi=dhi,dwellings=v.sum(),all_roads=fu.sum(),before=before,km=Ls[SEL[k]].sum(),overlap_50=100*Ls[SEL[k]&SEL[name,50.]].sum()/Ls[SEL[k]].sum() if name!='along' else np.nan))
+            r.append(dict(city=CITY,T=T,metric=m_,rank=name,rankT=rt,share=100*v.sum()/fu.sum(),lo=lo,hi=hi,minus_along=100*(v.sum()-XB['along',0.][m_].sum())/fu.sum(),d_lo=dlo,d_hi=dhi,minus_noisy=100*(v.sum()-XB['noisy',T][m_].sum())/fu.sum(),noisy_lo=pc(b-bsn)[0],noisy_hi=pc(b-bsn)[1],dwellings=v.sum(),all_roads=fu.sum(),before=before,km=Ls[SEL[k]].sum(),overlap_50=100*Ls[SEL[k]&SEL[name,50.]].sum()/Ls[SEL[k]].sum() if name!='along' else np.nan))
 A_=pd.DataFrame(r).round(2); A_.to_csv(OUT+'_threshold.csv',index=False); pd.set_option('display.width',250); print(A_.to_string(index=False))
 allb=pd.to_numeric(pd.read_parquet(f'data/extraM/bg_{DEP}.parquet').nb_log.reindex(P0.bg.unique()),errors='coerce'); B_=A_[(A_['T']==50)&((A_.rankT!='50'))].copy(); B_['public_km']=tot; B_['dw_per_km']=B_.dwellings/B_.km; B_['all_per_km']=B_.all_roads/tot; B_['dwellings_recorded_bldg']=wt.sum(); B_['dwellings_all_bldg_with_facade']=allb.sum(); B_['records']=len(D)
 B_.round(2).to_csv(OUT+'_absolute.csv',index=False); print(B_.round(1).to_string(index=False),flush=True)

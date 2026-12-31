@@ -9,7 +9,7 @@ if CITY=='lyon':
     J=json.load(open('data/floor/pvochausseetrottoir.json'))['features']; G=np.array([shapely.geometry.shape(f['geometry']) if f['geometry'] else None for f in J],object); bx=shapely.box(np.floor(P0.x.min())-350,P0.y.min()-350,P0.x.max()+350,np.ceil(P0.y.max())+350); k=~shapely.is_missing(G); k&=shapely.intersects(G,bx); pr=pd.DataFrame([f['properties'] for f in J])[k].domanialite.values=='Privé'
 else: pr=~pd.read_parquet(WD+'seg.parquet')['pub'].values
 nR=len(pr); Ls=np.bincount(seg,minlength=nR)*.01; pub=~pr&(Ls>0); lm=np.maximum(Ls,.005); tot=Ls[pub].sum()
-subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',PM+'/adj.c','-o','work/toulouse/adj.so','-lm'],check=True); LB=ctypes.CDLL('work/toulouse/adj.so'); d=ctypes.c_double; p=lambda a:None if a is None else a.ctypes.data_as(ctypes.c_void_p)
+subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',PM+'/adj.c','-o','work/adj_mul_'+CITY+'.so','-lm'],check=True); LB=ctypes.CDLL('work/adj_mul_'+CITY+'.so'); d=ctypes.c_double; p=lambda a:None if a is None else a.ctypes.data_as(ctypes.c_void_p)
 gs=50.; gx0,gy0=S.x.min(),S.y.min(); cx=((S.x-gx0)/gs).astype(int).values; cy=((S.y-gy0)/gs).astype(int).values; gx,gy=cx.max()+1,cy.max()+1; c=cy*gx+cx; od=np.argsort(c,kind='stable').astype('int32'); c0=np.r_[0,np.cumsum(np.bincount(c,minlength=gx*gy))].astype('int32'); sx,sy=S.x.values.copy(),S.y.values.copy(); base=S.w.values
 D,A,N,Wl=load(CITY,MODE); g=A>0; q0=quietest(A,N); nl=pd.to_numeric(pd.read_parquet(f'data/extraM/bg_{DEP}.parquet').nb_log.reindex(D.bg),errors='coerce').values; kk=D.groupby('bg').bg.transform('size').values; wt=np.where(nl>=kk,nl/kk,1.)
 F=P0[['bg','w','naz']].copy(); F['n']=lev(CITY,MODE); F['q']=np.round(F.naz/90).astype(int)%4; use=(F.n.notna()&F.bg.isin(D.bg)).values; x=(P0.x+2*P0.nx).values[use].copy(); yy=(P0.y+2*P0.ny).values[use].copy(); X=F[use].reset_index(drop=True); gb=X.groupby(['bg','q'],sort=False); f=gb.ngroup().values; nf=f.max()+1; wf=np.bincount(f,X.w); fk=pd.Series(f).groupby([X.bg,X.q]).first(); e0=10**(X.n.values/10)*X.w.values
@@ -33,8 +33,12 @@ def nd_for(T):
     inT=lambda L:(L>=T)&(L<T+5); ma=inT(FL); mk=g&~np.isnan(fi)&inT(NOW)
     return np.bincount(FM[ma].astype(int),np.repeat(bw/FN,4).reshape(-1,4)[ma],minlength=nf),np.bincount(fi[mk].astype(int),(wt[:,None]*ash)[mk],minlength=nf)
 def faces_of(E,E0b): Lf=10*np.log10(np.bincount(f,e0*np.where(E0b>0,E/np.maximum(E0b,1e-30),1.),minlength=nf)/wf); return np.where(g,Lf[np.nan_to_num(fi).astype(int)],999.)
+fL0=10*np.log10(Ef/wf); near_u=pd.DataFrame(dict(bg=X.bg.values,L=fL0[f],s=np.where(np.isfinite(dd),seg[np.minimum(ii,len(seg)-1)],-1))).query('s>=0')
+def noisy_road(lo,hi=999.):
+    """registered dwellings in buildings with a façade orientation at lo dB or more (and below hi) whose nearest road within 30 m is the segment, per length; segments with no such dwellings follow in the order of roadside dwellings"""
+    v=near_u[(near_u.L>=lo)&(near_u.L<hi)][['bg','s']].drop_duplicates(); a=np.bincount(v.s,v.bg.map(bgw).values,nR)/lm; b=near/lm; return a+1e-9*b/b.max()
 TS=[45.,50.,55.,60.] if CITY=='lyon' else [50.,55.,60.]; SEL={('along',0.):pick(near/lm,.1),('all',0.):pub}
-for T in TS: u,a=nd_for(T); SEL['uniform',T]=pick(restore_nd(u)/lm,.1); SEL['allwin',T]=pick(restore_nd(a)/lm,.1)
+for T in TS: u,a=nd_for(T); SEL['uniform',T]=pick(restore_nd(u)/lm,.1); SEL['allwin',T]=pick(restore_nd(a)/lm,.1); SEL['noisy',T]=pick(noisy_road(T),.1)
 ks=list(SEL); E=prop(np.column_stack([base*10**(-.5*SEL[k][seg]) for k in ks])); NNs={k:faces_of(E[:,j],E0) for j,k in enumerate(ks)}; print('selections done',flush=True)
 ix=[np.random.default_rng(j).integers(0,len(bu),len(bu)) for j in range(1000)]; pc=lambda v:np.percentile(v,[2.5,97.5]); r=[]; ab=[]
 NJ=int(sys.argv[4]) if len(sys.argv)>4 else 30
@@ -64,11 +68,11 @@ new=[k for k in SEL if k not in NNs]; E=prop(np.column_stack([base*10**(-.5*SEL[
 for j,k in enumerate(new): NNs[k]=faces_of(E[:,j],E0)
 ks=list(SEL); r=[]; gain=lambda NN:PO(np.where(NN.min(1)<900,NN.min(1),200.))-PO(np.where(NOW.min(1)<900,NOW.min(1),200.))
 def row(T,metric,XB,before):
-    fu=XB['all',0.]; fb=np.array([fu[i].sum() for i in ix]); va=XB['along',0.]; bsa=100*np.array([va[i].sum() for i in ix])/fb
+    fu=XB['all',0.]; fb=np.array([fu[i].sum() for i in ix]); va=XB['along',0.]; bsa=100*np.array([va[i].sum() for i in ix])/fb; vn=XB['noisy',T if T else 50.]; bsn=100*np.array([vn[i].sum() for i in ix])/fb
     for k in ks:
-        if k[0]=='all' or (k[0] in('uniform','allwin') and k[1] not in (T,50.)) or k[0]=='allwin': continue
+        if k[0]=='all' or (k[0] in('uniform','allwin','noisy') and k[1] not in (T,50.)) or k[0]=='allwin': continue
         v=XB[k]; b=100*np.array([v[i].sum() for i in ix])/fb; lo,hi=pc(b); dlo,dhi=pc(b-bsa)
-        r.append(dict(city=CITY,T=T,metric=metric,rank=k[0],rankT=k[1],share=100*v.sum()/fu.sum(),lo=lo,hi=hi,minus_along=100*(v.sum()-va.sum())/fu.sum(),d_lo=dlo,d_hi=dhi,dwellings=v.sum(),all_roads=fu.sum(),before=before,pct_of_before=100*v.sum()/before,all_pct_of_before=100*fu.sum()/before,km=Ls[SEL[k]].sum(),**{f'overlap_T{int(t)}':100*Ls[SEL[k]&SEL['uniform',t]].sum()/Ls[SEL[k]].sum() for t in TS}))
+        r.append(dict(city=CITY,T=T,metric=metric,rank=k[0],rankT=k[1],share=100*v.sum()/fu.sum(),lo=lo,hi=hi,minus_along=100*(v.sum()-va.sum())/fu.sum(),d_lo=dlo,d_hi=dhi,minus_noisy=100*(v.sum()-vn.sum())/fu.sum(),noisy_lo=pc(b-bsn)[0],noisy_hi=pc(b-bsn)[1],dwellings=v.sum(),all_roads=fu.sum(),before=before,pct_of_before=100*v.sum()/before,all_pct_of_before=100*fu.sum()/before,km=Ls[SEL[k]].sum(),**{f'overlap_T{int(t)}':100*Ls[SEL[k]&SEL['uniform',t]].sum()/Ls[SEL[k]].sum() for t in TS}))
 for T in TS: Q0=ropen(NOW,T); row(T,'noisy_open',{k:np.bincount(bc,wt*(Q0-ropen(NNs[k],T))) for k in ks},(wt*Q0).sum())
 row(0.,'open_gain',{k:np.bincount(bc,wt*gain(NNs[k])) for k in ks},(wt*PO(np.where(NOW.min(1)<900,NOW.min(1),200.))).sum())
 A_=pd.DataFrame(r).round(3); A_.to_csv(OUT+'_multi.csv',index=False); pd.set_option('display.width',300); pd.set_option('display.max_columns',40); print(A_.round(1).to_string(index=False),flush=True)
@@ -88,12 +92,12 @@ if CITY=='toulouse' and NJ>0:
                 mm=unm&(grp==gk); pool=R.cnt[(grp==gk)&~unm].values; pool=pool if len(pool)>=5 else R.cnt[(R.cl.values==gk.split('_z30')[0])&~unm].values
                 fac[mm]=rg.choice(pool,mm.sum())/R.tmj.values[mm] if len(pool)>=5 else np.exp(rg.normal(0,1,mm.sum()))
         return fac
-    Q0=ropen(NOW); sel0=SEL['uniform',50.]; al=SEL['along',0.]; u50=nd_for(50.)[0]
+    Q0=ropen(NOW); sel0=SEL['uniform',50.]; al=SEL['along',0.]; nr=SEL['noisy',50.]; u50=nd_for(50.)[0]
     def ev(Wb,E0b,sels):
         E=prop(np.column_stack([Wb*10**(-.5*s[seg]) for s in sels])); return np.array([(wt*(Q0-ropen(faces_of(E[:,j],E0b)))).sum() for j in range(len(sels))])
-    b0=ev(base,E0,[sel0,al,pub]); c=[]
+    b0=ev(base,E0,[sel0,al,pub,nr]); c=[]
     for name in ('resample','lognormal'):
         for j in range(NJ):
-            fac=scen(name,j); Wb=base*fac[seg]; Es=prop(Wb[:,None])[:,0]; sel=pick(restore_nd(u50,Wb,Es)/lm,.1); t=ev(Wb,Es,[sel0,sel,al,pub]); t0=ev(base,E0,[sel])
-            c.append(dict(scenario=name,draw=j,overlap=100*Ls[sel&sel0].sum()/Ls[sel0].sum(),base_sel_noisy=100*t[0]/t[3],own_sel_noisy=100*t[1]/t[3],along_noisy=100*t[2]/t[3],margin=100*(t[0]-t[2])/t[3],own_sel_in_base_noisy=100*t0[0]/b0[2],level_change_sd_db=np.std(10*np.log10(np.maximum(Es,1e-9)/np.maximum(E0,1e-9))[E0>0]))); print(name,j,{k:round(v,1) for k,v in c[-1].items() if k not in('scenario','draw')},flush=True)
+            fac=scen(name,j); Wb=base*fac[seg]; Es=prop(Wb[:,None])[:,0]; sel=pick(restore_nd(u50,Wb,Es)/lm,.1); t=ev(Wb,Es,[sel0,sel,al,pub,nr]); t0=ev(base,E0,[sel])
+            c.append(dict(scenario=name,draw=j,overlap=100*Ls[sel&sel0].sum()/Ls[sel0].sum(),base_sel_noisy=100*t[0]/t[3],own_sel_noisy=100*t[1]/t[3],along_noisy=100*t[2]/t[3],margin=100*(t[0]-t[2])/t[3],noisy_road=100*t[4]/t[3],margin_noisy=100*(t[0]-t[4])/t[3],own_sel_in_base_noisy=100*t0[0]/b0[2],level_change_sd_db=np.std(10*np.log10(np.maximum(Es,1e-9)/np.maximum(E0,1e-9))[E0>0]))); print(name,j,{k:round(v,1) for k,v in c[-1].items() if k not in('scenario','draw')},flush=True)
     C_=pd.DataFrame(c).round(2); C_.to_csv(OUT+'_traffic%d.csv'%NJ,index=False); print(C_.drop(columns='draw').groupby('scenario').agg(['mean','std','min','max',lambda v:np.percentile(v,2.5),lambda v:np.percentile(v,97.5)]).round(1).T.to_string())

@@ -8,7 +8,7 @@ if CITY=='lyon':
     J=json.load(open('data/floor/pvochausseetrottoir.json'))['features']; G=np.array([shapely.geometry.shape(f['geometry']) if f['geometry'] else None for f in J],object); bx=shapely.box(np.floor(P0.x.min())-350,P0.y.min()-350,P0.x.max()+350,np.ceil(P0.y.max())+350); k=~shapely.is_missing(G); k&=shapely.intersects(G,bx); pr=pd.DataFrame([f['properties'] for f in J])[k].domanialite.values=='Privé'
 else: pr=~pd.read_parquet(WD+'seg.parquet')['pub'].values
 nR=len(pr); Ls=np.bincount(seg,minlength=nR)*.01; pub=~pr&(Ls>0); lm=np.maximum(Ls,.005); tot=Ls[pub].sum()
-subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',PM+'/adj.c','-o','work/toulouse/adj.so','-lm'],check=True); LB=ctypes.CDLL('work/toulouse/adj.so'); d=ctypes.c_double; p=lambda a:None if a is None else a.ctypes.data_as(ctypes.c_void_p)
+subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',PM+'/adj.c','-o','work/adj_city_'+CITY+'.so','-lm'],check=True); LB=ctypes.CDLL('work/adj_city_'+CITY+'.so'); d=ctypes.c_double; p=lambda a:None if a is None else a.ctypes.data_as(ctypes.c_void_p)
 gs=50.; gx0,gy0=S.x.min(),S.y.min(); cx=((S.x-gx0)/gs).astype(int).values; cy=((S.y-gy0)/gs).astype(int).values; gx,gy=cx.max()+1,cy.max()+1; c=cy*gx+cx; od=np.argsort(c,kind='stable').astype('int32'); c0=np.r_[0,np.cumsum(np.bincount(c,minlength=gx*gy))].astype('int32'); sx,sy=S.x.values.copy(),S.y.values.copy(); base=S.w.values
 D,A,N,Wl=load(CITY,MODE); g=A>0; q0=quietest(A,N); nl=pd.to_numeric(pd.read_parquet(f'data/extraM/bg_{DEP}.parquet').nb_log.reindex(D.bg),errors='coerce').values; kk=D.groupby('bg').bg.transform('size').values; wt=np.where(nl>=kk,nl/kk,1.)
 F=P0[['bg','w','naz']].copy(); F['n']=lev(CITY,MODE); F['q']=np.round(F.naz/90).astype(int)%4; use=(F.n.notna()&F.bg.isin(D.bg)).values; x=(P0.x+2*P0.nx).values[use].copy(); yy=(P0.y+2*P0.ny).values[use].copy(); X=F[use].reset_index(drop=True); gb=X.groupby(['bg','q'],sort=False); f=gb.ngroup().values; nf=f.max()+1; wf=np.bincount(f,X.w); fk=pd.Series(f).groupby([X.bg,X.q]).first(); e0=10**(X.n.values/10)*X.w.values
@@ -25,8 +25,12 @@ bc,bu=pd.factorize(D.bg.values); bw=np.bincount(bc,wt); bgw=pd.Series(bw,bu); FM
 nd={}; m=in5(q0); nd['regain']=np.bincount(fi[np.arange(len(D)),best][m].astype(int),wt[m],minlength=nf); ma=in5(FL); nd['uniform']=np.bincount(FM[ma].astype(int),np.repeat(bw/FN,4).reshape(-1,4)[ma],minlength=nf); am=np.where(np.isnan(FL),1e9,FL).argmin(1); r_=np.arange(len(bu)); mb=in5(FL[r_,am]); nd['bldg']=np.bincount(FM[r_,am][mb].astype(int),bw[mb],minlength=nf)
 ash=np.where(g,A,0.); ash=ash/ash.sum(1,keepdims=True); mk=g&~np.isnan(fi)&in5(NOW); nd['allwin']=np.bincount(fi[mk].astype(int),(wt[:,None]*ash)[mk],minlength=nf); print('share %: quietest 50-55',round(100*(wt*m).sum()/wt.sum(),1),'any window 50-55',round(100*wt[mk.any(1)].sum()/wt.sum(),1),'faces per building',np.bincount(FN).tolist())
 T_=cKDTree(np.c_[sx,sy]); dd,ii=T_.query(np.c_[x,yy],distance_upper_bound=30); u=pd.DataFrame(dict(bg=X.bg.values,seg=np.where(np.isfinite(dd),seg[np.minimum(ii,len(seg)-1)],-1))).query('seg>=0').drop_duplicates(); near=np.bincount(u.seg,u.bg.map(bgw).values,nR)
+fL0=10*np.log10(Ef/wf); near_u=pd.DataFrame(dict(bg=X.bg.values,L=fL0[f],s=np.where(np.isfinite(dd),seg[np.minimum(ii,len(seg)-1)],-1))).query('s>=0')
+def noisy_road(lo,hi=999.):
+    """registered dwellings in buildings with a façade orientation at lo dB or more (and below hi) whose nearest road within 30 m is the segment, per length; segments with no such dwellings follow in the order of roadside dwellings"""
+    v=near_u[(near_u.L>=lo)&(near_u.L<hi)][['bg','s']].drop_duplicates(); a=np.bincount(v.s,v.bg.map(bgw).values,nR)/lm; b=near/lm; return a+1e-9*b/b.max()
 bun=pd.read_parquet(WD+'src.parquet').w.values; Eun=prop(bun[:,None])[:,0]; Eun[Eun<=0]=1e-9
-sc=dict(uniform_uncal=restore_nd(nd['uniform'],bun,Eun)/lm,loudest=np.bincount(seg,base,nR)/lm,along=near/lm,**{k:restore_nd(v)/lm for k,v in nd.items()},random=np.random.default_rng(0).random(nR)); SEL={(k,s):pick(v,s) for k,v in sc.items() for s in (.05,.1,.2)}; SEL['all',1.]=pub; ks=list(SEL)
+sc=dict(uniform_uncal=restore_nd(nd['uniform'],bun,Eun)/lm,loudest=np.bincount(seg,base,nR)/lm,along=near/lm,noisy=noisy_road(50.),band=noisy_road(50.,55.),**{k:restore_nd(v)/lm for k,v in nd.items()},random=np.random.default_rng(0).random(nR)); SEL={(k,s):pick(v,s) for k,v in sc.items() for s in (.05,.1,.2)}; SEL['all',1.]=pub; ks=list(SEL)
 PO=lambda L:.89/(1+np.exp((L-59.7)/8.8)); opp=lambda NN:((NN[:,0]<50)&(NN[:,2]<50))|((NN[:,1]<50)&(NN[:,3]<50)); has=(g[:,0]&g[:,2])|(g[:,1]&g[:,3])
 def ropen(NN): L=np.sort(NN,1); q=np.where(L<900,PO(np.where(L<900,L,0)),0); return np.where(L[:,0]>=50,q[:,0],np.where(L<50,0,q).max(1))
 Z=pd.read_parquet(f'data/rank/{CITY}_hold.parquet'); nz=len(Z)//6; X0=Z.iloc[:nz].reset_index(drop=True); HD=np.stack([Z[Z.sc==k]['hw_dh28'].values for k in ('shut','k1','k2','k3','k4')]); G2=X0[V].values>0; FI=fk.unstack().reindex(columns=range(4)).reindex(X0.bg).values
@@ -47,7 +51,7 @@ for m_ in ('regain','cross','noisy_open','heat_step','heat_beh'):
         z=dict(city=CITY,mode=MODE,metric=m_,rank=k[0],length_share=k[1],share=100*XB[k][m_].sum()/fu.sum(),dwellings=XB[k][m_].sum(),affected_after=left[k],overlap_uniform=100*Ls[SEL[k]&SEL.get(('uniform',k[1]),pub)].sum()/Ls[SEL[k]].sum())
         if k[1]==.1:
             z['lo'],z['hi']=pc(bs[k])
-            for ref in ('along','bldg','regain','uniform','allwin'): dl=bs[k]-bs[ref,.1]; z['minus_'+ref]=z['share']-100*XB[ref,.1][m_].sum()/fu.sum(); z[ref+'_lo'],z[ref+'_hi']=pc(dl)
+            for ref in ('along','noisy','band','bldg','regain','uniform','allwin'): dl=bs[k]-bs[ref,.1]; z['minus_'+ref]=z['share']-100*XB[ref,.1][m_].sum()/fu.sum(); z[ref+'_lo'],z[ref+'_hi']=pc(dl)
         r.append(z)
 Q=pd.DataFrame(r).round(2); Q.to_csv(OUT,index=False); pd.set_option('display.width',250); print(Q[Q.length_share==.1][['metric','rank','share','lo','hi','minus_along','along_lo','along_hi','minus_regain','minus_uniform','uniform_lo','uniform_hi','overlap_uniform']].to_string(index=False)); print(Q.pivot_table(index=['metric','rank'],columns='length_share',values='share').round(1).to_string()); print('affected after all roads',left['all',1.])
-np.savez_compressed(f'work/toulouse/sel_{CITY}_{MODE}.npz',**{k[0]:SEL[k] for k in ks if k[1]==.1})
+np.savez_compressed(f'work/sel_{CITY}_{MODE}.npz',**{k[0]:SEL[k] for k in ks if k[1]==.1})

@@ -31,9 +31,13 @@ def nd_for(T):
     inT=lambda L:(L>=T)&(L<T+5); ma=inT(FL); mk=g&~np.isnan(fi)&inT(NOW)
     return np.bincount(FM[ma].astype(int),np.repeat(bw/FN,4).reshape(-1,4)[ma],minlength=nf),np.bincount(fi[mk].astype(int),(wt[:,None]*ash)[mk],minlength=nf)
 def faces_of(E,E0b): Lf=10*np.log10(np.bincount(f,e0*np.where(E0b>0,E/np.maximum(E0b,1e-30),1.),minlength=nf)/wf); return np.where(g,Lf[np.nan_to_num(fi).astype(int)],999.)
+fL0=10*np.log10(Ef/wf); near_u=pd.DataFrame(dict(bg=X.bg.values,L=fL0[f],s=np.where(np.isfinite(dd),seg[np.minimum(ii,len(seg)-1)],-1))).query('s>=0')
+def noisy_road(lo,hi=999.):
+    """registered dwellings in buildings with a façade orientation at lo dB or more (and below hi) whose nearest road within 30 m is the segment, per length; segments with no such dwellings follow in the order of roadside dwellings"""
+    v=near_u[(near_u.L>=lo)&(near_u.L<hi)][['bg','s']].drop_duplicates(); a=np.bincount(v.s,v.bg.map(bgw).values,nR)/lm; b=near/lm; return a+1e-9*b/b.max()
 SH=[.05,.1,.2]; TS=[50.,55.,60.]; raw={}; SC={('along',0.):near/lm,('loudest',0.):np.bincount(seg,base,nR)/lm,('qwin',50.):restore_nd(nd['regain'])/lm,('bldg',50.):restore_nd(nd['bldg'])/lm}
 for T in TS:
-    u,a=nd_for(T); raw[T]=restore_nd(u); SC['uniform',T]=raw[T]/lm; SC['allwin',T]=restore_nd(a)/lm
+    u,a=nd_for(T); raw[T]=restore_nd(u); SC['uniform',T]=raw[T]/lm; SC['allwin',T]=restore_nd(a)/lm; SC['noisy',T]=noisy_road(T); SC['band',T]=noisy_road(T,T+5)
 norm=lambda v:v/v[pub].sum()
 def balanced(Ts,sh=.1):
     nm={T:norm(raw[T]) for T in Ts}; od={T:[j for j in np.argsort(-np.where(pub,nm[T]/lm,-1),kind='stable') if pub[j]] for T in Ts}; ptr={T:0 for T in Ts}; c={T:0. for T in Ts}; m=np.zeros(nR,bool); L=0.
@@ -57,6 +61,10 @@ def row(T,metric,XB,before):
         for ref in (('along',0.,k[2]),('allwin',T,k[2])): z['minus_'+ref[0]]=z['share']-100*XB[ref].sum()/fu.sum(); z[ref[0]+'_lo'],z[ref[0]+'_hi']=pc(bs[k]-bs[ref])
         ref=('along',0.,round(2*k[2],2))   # difference from the roadside-dwelling ranking with twice the treated length (5% against 10%, 10% against 20%)
         if ref in XB: z['minus_along_double']=z['share']-100*XB[ref].sum()/fu.sum(); z['along_double_lo'],z['along_double_hi']=pc(bs[k]-bs[ref])
+        for nm in ('noisy','band'):   # differences from the noisy-roadside rankings with the same and with twice the treated length
+            for lab,h in (('',k[2]),('_double',round(2*k[2],2))):
+                ref=(nm,T,h)
+                if ref in XB: z[f'minus_{nm}{lab}']=z['share']-100*XB[ref].sum()/fu.sum(); z[f'{nm}{lab}_lo'],z[f'{nm}{lab}_hi']=pc(bs[k]-bs[ref])
         r.append(z)
 for T in TS:
     Q0=ropen(NOW,T); row(T,'noisy_open',{k:np.bincount(bc,wt*(Q0-ropen(NNs[k],T))) for k in ks},(wt*Q0).sum()); row(T,'regain',{k:np.bincount(bc,wt*((q0>=T)&(NNs[k].min(1)<T))) for k in ks},(wt*(q0>=T)).sum())

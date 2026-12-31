@@ -56,7 +56,7 @@ for s in roads4 roads5 roads6 roads7 roads8_map; do python3 $C/$s.py $R; done
 python3 $C/tls_prep.py; python3 $C/val_prep.py marseille; python3 $C/val_prep.py rennes
 python3 $C/roads_city.py lyon cont $R/roads_city_lyon_cont.csv; python3 $C/roads_city.py lyon cband $R/roads_city_lyon_cband.csv; python3 $C/roads_city.py toulouse band $R/roads_city_toulouse_band.csv
 for a in "lyon cont" "toulouse band"; do set -- $a; python3 $C/roads_extra.py $1 $2 $R/$1; python3 $C/roads_multi.py $1 $2 $R/$1; done
-for a in "lyon cont" "toulouse band" "marseille band" "rennes band"; do set -- $a; python3 $C/roads_val.py $1 $2 $R/roads_val_$1.csv; python3 $C/roads_length.py $1 $2 $R/roads_length_$1.csv; done
+for a in "lyon cont" "toulouse band" "marseille band" "rennes band"; do set -- $a; python3 $C/roads_val.py $1 $2 $R/roads_val_$1.csv; python3 $C/roads_length.py $1 $2 $R/roads_length_$1.csv; python3 $C/roads_robust.py $1 $2 $R/roads_robust_$1.csv; python3 $C/check_noisy.py $1 $2 50 0.1; done
 python3 $C/map_coverage.py $O/map_coverage.csv; python3 $C/without_rennes.py $C/../results $O/without_rennes.csv
 
 # 8. Figures (read ../results; Figs. 1, 5, S2 and S5 also need the building and road data)

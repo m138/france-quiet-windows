@@ -8,7 +8,7 @@ measure,mean_of_six,mean_of_five_without_rennes
 "fraction of lost cooling recovered with 5 dB (mean of cities), %",56.0,58.0
 "reduction in indoor temperature with 5 dB, only quiet windows opened, °C",0.48,0.49
 "same, survey-based window opening, °C",0.09,0.09
-"dwellings with open-window noise exposure, present, %",23.6,25.0
+"dwellings with open-window noise exposure, baseline, %",23.6,25.0
 "dwellings with open-window noise exposure, after 5 dB, %",11.2,11.5
-"dwellings where occupants sleep with only quiet windows open, present, %",48.8,47.0
+"dwellings where occupants sleep with only quiet windows open, baseline, %",48.8,47.0
 "dwellings where occupants sleep with only quiet windows open, after 5 dB, %",67.2,66.5

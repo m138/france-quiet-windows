@@ -1,13 +1,13 @@
 # Result files
 
-Tables and figures are those of the article (Tables S1-S24 and Figures S1-S5 are in its supplementary material). Tables S1, S2 and S11 contain no calculated values from the scripts, and Figures 1, 5a, S2 and S5 are drawn from building and road data that are not included. Numbers of dwellings are rounded in the article.
+Tables and figures are those of the article (Tables S1-S30 and Figures S1-S5 are in its supplementary material). Version 1.0.0 of this repository used an earlier table numbering. Tables S1, S2 and S11 contain no calculated values from the scripts, and Figures 1, 5a, S2 and S5 are drawn from building and road data that are not included. Numbers of dwellings are rounded in the article.
 
 | File | Used in | Script | Content |
 |---|---|---|---|
 | `city_ci.csv` | Table 1 | `city_ci.py` | Share of dwellings without a window on a quiet side by city, with 95% confidence intervals (buildings resampled), the 55 dB threshold, and the split by whether the building has a façade below 50 dB |
 | `decomposition.csv` | Table 1, Fig. 2 | `checks.py` | Same share by city, divided by whether the building has a façade below 50 dB (noquiet_bldg_quiet, noquiet_bldg_none) |
 | `ci.csv` | Table 1, Sections 3.1, 3.3 and 3.4 | `ci.py` | Six-city means with confidence intervals, minimum and maximum over the cities |
-| `noise_cut.csv` | Table 3, Fig. 3a | `noise_cut.py` | Share of dwellings without a window on a quiet side after uniform reductions of 1 to 10 dB |
+| `noise_cut.csv` | Table 2, Fig. 3a | `noise_cut.py` | Share of dwellings without a window on a quiet side after uniform reductions of 1 to 10 dB |
 | `groups.csv` | Table S3, Section S8 | `comfort.py` | Share by dwelling and neighborhood attributes |
 | `income_adjusted.csv` | Section S8 | `adjust.py` | Differences by neighborhood income after adjustment |
 | `comfort_noise.csv` | Table S3 | `comfort_noise.py` | National summer comfort rating and share of dwellings without a window on a quiet side, by city |
@@ -22,11 +22,11 @@ Tables and figures are those of the article (Tables S1-S24 and Figures S1-S5 are
 | `lyon_banding.csv` | Section S3 | `checks.py` | Lyon: continuous values against 5 dB bands |
 | `sample_representativeness.csv` | Section S6.3 | `attributes.py` | Sample for the indoor temperature simulation compared with all records |
 | `sample_representativeness_by_city.csv` | Section S6.3 | `attributes.py` | Same comparison by city |
-| `lost_cooling_by_city.csv` | Table 2 | `cut_summary.py` | Cooling lost to noise by city |
-| `room_cut_summary.csv` | Tables 3 and S8, Fig. S4 | `cut_summary.py` | Room temperature by city, dwelling group and size of the noise reduction (var = opening, sc = scenario) |
+| `lost_cooling_by_city.csv` | Table S29 | `cut_summary.py` | Cooling lost to noise by city |
+| `room_cut_summary.csv` | Tables 2 and S8, Fig. S4 | `cut_summary.py` | Room temperature by city, dwelling group and size of the noise reduction (var = opening, sc = scenario) |
 | `behaviour_lyon.csv` | Section S7 | `cut_summary.py` | Lyon: window opening that changes gradually with noise |
-| `behaviour_measured.csv` | Table 3, Figs. 3b and S4 | `behaviour_measured.py` | Room temperature with survey-based window opening |
-| `behaviour_heat.csv` | Table 3 | `behaviour_heat.py` | Degree-hours and hours above 28 °C for the ways of opening windows |
+| `behaviour_measured.csv` | Table 2, Figs. 3b and S4 | `behaviour_measured.py` | Room temperature with survey-based window opening |
+| `behaviour_heat.csv` | Table 2 | `behaviour_heat.py` | Degree-hours and hours above 28 °C for the ways of opening windows |
 | `behaviour_sensitivity.csv` | Section S7 | `behaviour_sens.py` | Other curves for window opening by noise |
 | `window_states.csv` | Table S9, Fig. 3c | `states.py` | Share of dwellings by window state before and after a noise reduction |
 | `window_state_changes.csv` | Table S10 | `states.py` | Changes between window states with a 5 dB reduction (same threshold of each dwelling before and after) |
@@ -68,25 +68,29 @@ Tables and figures are those of the article (Tables S1-S24 and Figures S1-S5 are
 | `uk_model_check.csv` | Section S5 | `uk_model_check.py` | Room temperature calculation compared with the test houses in Loughborough, by room |
 | `uk_model_nights.csv` | Fig. S3 | `uk_model_check.py` | Same by night |
 | `uk_tracer_gas.csv` | Section S5 | `uk_model_check.py` | Ventilation rate from tracer gas and from the calculation |
-| `roads_city_lyon_cont.csv` | Tables 4, S15 and S16, Fig. 4 | `roads_city.py lyon cont` | Lyon: effect of a 5 dB reduction by ranking and treated length |
+| `roads_city_lyon_cont.csv` | Tables 3, S15, S16 and S25, Fig. 4b | `roads_city.py lyon cont` | Lyon: effect of a 5 dB reduction by ranking and treated length |
 | `roads_city_lyon_cband.csv` | Section S10 | `roads_city.py lyon cband` | Same with the map of Lyon put into 5 dB bands |
-| `roads_city_toulouse_band.csv` | Tables 4 and S15, Fig. 4 | `roads_city.py toulouse band` | Toulouse: same |
-| `roads_absolute_lyon.csv` | Table 5 | `roads_extra.py lyon cont` | Lyon: number of dwellings affected |
-| `roads_absolute_toulouse.csv` | Table 5 | `roads_extra.py toulouse band` | Toulouse: number of dwellings affected |
-| `roads_threshold_lyon.csv` | Table S17 | `roads_extra.py lyon cont` | Lyon: rankings made for each noise threshold |
+| `roads_city_toulouse_band.csv` | Tables 3, S15 and S25, Fig. 4b | `roads_city.py toulouse band` | Toulouse: same |
+| `roads_absolute_lyon.csv` | Table S30 | `roads_extra.py lyon cont` | Lyon: number of dwellings affected |
+| `roads_absolute_toulouse.csv` | Table S30 | `roads_extra.py toulouse band` | Toulouse: number of dwellings affected |
+| `roads_threshold_lyon.csv` | Tables S17 and S27 | `roads_extra.py lyon cont` | Lyon: rankings made for each noise threshold |
 | `roads_threshold_toulouse.csv` | Table S17 | `roads_extra.py toulouse band` | Toulouse: same |
 | `roads_traffic_toulouse.csv` | Table S19 | `roads_extra.py toulouse band` | Toulouse: sound power of segments without traffic counts changed |
-| `roads_traffic30_toulouse.csv` | Table S19 | `roads_multi.py toulouse band` | Same, 30 random draws |
+| `roads_traffic30_toulouse.csv` | Table S19, Section S15 | `roads_multi.py toulouse band` | Same, 30 random draws |
 | `roads_multi_lyon.csv` | Table S18, Fig. 5 | `roads_multi.py lyon cont` | Lyon: rankings that consider several thresholds |
 | `roads_multi_toulouse.csv` | Table S18 | `roads_multi.py toulouse band` | Toulouse: same |
-| `roads_val_lyon.csv` | Fig. 4 | `roads_val.py lyon cont` | Prespecified evaluation, Lyon |
-| `roads_val_toulouse.csv` | Fig. 4 | `roads_val.py toulouse band` | Prespecified evaluation, Toulouse |
-| `roads_val_marseille.csv` | Tables 6 and S21, Fig. 4 | `roads_val.py marseille band` | Prespecified evaluation, Marseille |
-| `roads_val_rennes.csv` | Tables 6 and S21, Fig. 4 | `roads_val.py rennes band` | Prespecified evaluation, Rennes |
-| `roads_length_lyon.csv` | Table S24, Fig. 4c | `roads_length.py lyon cont` | Treated lengths of 5%, 10% and 20%, Lyon |
-| `roads_length_toulouse.csv` | Table S24, Fig. 4c | `roads_length.py toulouse band` | Same, Toulouse |
-| `roads_length_marseille.csv` | Table S24 | `roads_length.py marseille band` | Same, Marseille |
-| `roads_length_rennes.csv` | Table S24 | `roads_length.py rennes band` | Same, Rennes |
+| `roads_val_lyon.csv` | Section S13 | `roads_val.py lyon cont` | Prespecified evaluation, Lyon |
+| `roads_val_toulouse.csv` | Section S13 | `roads_val.py toulouse band` | Prespecified evaluation, Toulouse |
+| `roads_val_marseille.csv` | Tables 4 and S21 | `roads_val.py marseille band` | Prespecified evaluation, Marseille |
+| `roads_val_rennes.csv` | Tables 4 and S21 | `roads_val.py rennes band` | Prespecified evaluation, Rennes |
+| `roads_length_lyon.csv` | Tables S24, S26 and S27, Fig. 4a and c | `roads_length.py lyon cont` | Treated lengths of 5%, 10% and 20%, Lyon |
+| `roads_length_toulouse.csv` | Tables S24, S26 and S27, Fig. 4a and c | `roads_length.py toulouse band` | Same, Toulouse |
+| `roads_length_marseille.csv` | Tables 4, S24, S26 and S27, Fig. 4a | `roads_length.py marseille band` | Same, Marseille |
+| `roads_length_rennes.csv` | Tables 4, S24, S26 and S27, Fig. 4a | `roads_length.py rennes band` | Same, Rennes |
+| `roads_robust_lyon.csv` | Table S28 | `roads_robust.py lyon cont` | Checks on the comparison with the noisy-roadside rankings, Lyon: distance that counts as roadside, and adjustment to the noise map |
+| `roads_robust_toulouse.csv` | Table S28 | `roads_robust.py toulouse band` | Same, Toulouse |
+| `roads_robust_marseille.csv` | Table S28 | `roads_robust.py marseille band` | Same, Marseille |
+| `roads_robust_rennes.csv` | Table S28 | `roads_robust.py rennes band` | Same, Rennes |
 | `lyon_road_priority.csv` | Section S12 | `roads.py` | Lyon: rankings and dwellings that gain access to a quiet window |
 | `lyon_road_select.csv` | Section S12 | `roads2.py` | Lyon: treatment of all roads or of roads by speed limit |
 | `lyon_speed_history.csv` | Table S20 | `roads.py` | Lyon: history of the 30 km/h limit and effect of a 3 dB reduction |
@@ -142,11 +146,14 @@ Percentages are in %, temperatures and falls in temperature in °C, noise in dB,
 
 | Name | Meaning |
 |---|---|
-| `rank` | `uniform` equal-allocation ranking; `allwin` actual-window-area ranking; `regain` quietest-window ranking; `along` roadside-dwelling ranking; `bldg` quietest-building-façade ranking; `loudest` loudest-road ranking; `wall60` dwellings with a façade at 60 dB or more; `heat` weighted by the expected reduction in indoor temperature; `beh` window-opening behavior; `noisyopen` reduction in open-window noise exposure; `balanced` balanced multi-threshold ranking; `multiA` ranking by mean standardized score; `surveyB` window-opening behavior without a threshold; `sum_raw` sum without standardization; `layout` window records replaced by the mean layout; `allwinEq` equal weights for the sides with windows; `uniform_uncal` equal allocation before the adjustment to the noise map; `random` random order; `public` or `all` all public roads |
+| `rank` | `uniform` equal-allocation ranking; `allwin` actual-window-area ranking; `regain` quietest-window ranking; `along` roadside-dwelling ranking; `noisy` noisy-roadside ranking (registered dwellings in buildings with a façade orientation at the threshold or more, counted on the nearest segment within 30 m); `band` the same with façade orientations less than 5 dB above the threshold only; `bldg` quietest-building-façade ranking; `loudest` loudest-road ranking; `wall60` dwellings with a façade at 60 dB or more; `heat` weighted by the expected reduction in indoor temperature; `beh` window-opening behavior; `noisyopen` reduction in open-window noise exposure; `balanced` balanced multi-threshold ranking; `multiA` ranking by mean standardized score; `surveyB` window-opening behavior without a threshold; `sum_raw` sum without standardization; `layout` window records replaced by the mean layout; `allwinEq` equal weights for the sides with windows; `uniform_uncal` equal allocation before the adjustment to the noise map; `random` random order; `public` or `all` all public roads |
 | `rankT`, `T` | noise threshold for which the ranking was made, and for which the effect is measured |
 | `metric` | `regain` dwellings that gain access to a quiet window; `noisy_open` reduction in open-window noise exposure; `cross` increase in dwellings with two opposite quiet sides; `heat_step`, `step_hw_dh28` and `heat_beh`, `beh_hw_dh28` reduction in degree-hours with only quiet windows opened and with survey-based window opening; `open_gain` increase in dwellings where the quietest window is open. `_all_records` = calculated for all records instead of the sample |
 | `length_share`, `length` | treated share of the length of public roads |
 | `share` | effect relative to a 5 dB reduction along all public roads, % |
 | `minus_along`, `minus_allwin` and similar | difference from the ranking named, percentage points |
 | `minus_along_double`, `along_double_lo`, `along_double_hi` | in `roads_length_*.csv`: effect of this row minus the effect of the roadside-dwelling ranking with twice the treated length (5% against 10%, 10% against 20%), percentage points, and its 95% confidence interval from resampling the same buildings for both rankings |
+| `minus_noisy`, `minus_band`, `noisy_lo`, `noisy_hi` and similar | difference from the noisy-roadside ranking (`noisy`) or from the same ranking with façades less than 5 dB above the threshold (`band`), percentage points, with its 95% confidence interval; `minus_noisy_double`, `minus_band_double`: difference from that ranking with twice the treated length |
+| `case` | in `roads_robust_*.csv`: distance that counts as roadside, or the state of the calculation (before or after the adjustment to the noise map) used for the ranking and for the effect |
+| `noisy_road`, `margin_noisy` | in `roads_traffic30_toulouse.csv`: effect of the noisy-roadside ranking, and the equal-allocation ranking minus it |
 | `dwellings`, `all_roads`, `before` | number of dwellings: effect of the selected roads, effect of all public roads, and dwellings with open-window noise exposure before treatment (registered dwellings in buildings with records) |

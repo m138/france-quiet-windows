@@ -63,4 +63,9 @@ Samples and resampling use fixed seeds. With the package versions noted in `requ
 
 ## Citation
 
-See `CITATION.cff`. DOI of the archived version: https://doi.org/10.5281/zenodo.25678938
+See `CITATION.cff`. DOI of the archive on Zenodo (all versions): https://doi.org/10.5281/zenodo.25678937
+
+## Versions
+
+- 1.1.0: adds road rankings by the number of dwellings along noisy roads (`noisy` and `band` in `rank`) to the comparison in four cities, with checks (`roads_robust.py`) and an independent calculation (`check_noisy.py`); Figure 4 and the table numbers follow the current article. The values of version 1.0.0 are unchanged.
+- 1.0.0: first version.
