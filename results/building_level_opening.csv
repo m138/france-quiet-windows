@@ -1,0 +1,29 @@
+city,group,model,value,sampling_lo,sampling_hi,all_lo,all_hi,value_night_f005
+lille,hidden,step,0.7625,,,,,
+lille,hidden,survey,0.1353,,,,,
+lille,no quiet window,step,0.4814,,,,,
+lille,no quiet window,survey,0.0854,,,,,
+strasbourg,hidden,step,0.7674,,,,,
+strasbourg,hidden,survey,0.1409,,,,,
+strasbourg,no quiet window,step,0.4074,,,,,
+strasbourg,no quiet window,survey,0.0748,,,,,
+rennes,hidden,step,0.9123,,,,,
+rennes,hidden,survey,0.1999,,,,,
+rennes,no quiet window,step,0.7017,,,,,
+rennes,no quiet window,survey,0.1537,,,,,
+lyon,hidden,step,0.7909,,,,,
+lyon,hidden,survey,0.1707,,,,,
+lyon,no quiet window,step,0.5739,,,,,
+lyon,no quiet window,survey,0.1239,,,,,
+toulouse,hidden,step,0.9091,,,,,
+toulouse,hidden,survey,0.1551,,,,,
+toulouse,no quiet window,step,0.3561,,,,,
+toulouse,no quiet window,survey,0.0607,,,,,
+marseille,hidden,step,0.7338,,,,,
+marseille,hidden,survey,0.1358,,,,,
+marseille,no quiet window,step,0.2637,,,,,
+marseille,no quiet window,survey,0.0488,,,,,
+mean of 6,hidden,step,0.8127,0.7895,0.8538,0.3123,1.2367,0.8208
+mean of 6,hidden,survey,0.1563,0.121,0.1955,0.0576,0.2481,0.1566
+mean of 6,no quiet window,step,0.464,0.4314,0.5101,0.1805,0.7141,0.4709
+mean of 6,no quiet window,survey,0.0912,0.0691,0.1165,0.0347,0.1511,0.092

@@ -5,7 +5,7 @@
 set -e
 C=$(cd "$(dirname "$0")" && pwd); O=out; CITIES="lille strasbourg rennes lyon toulouse marseille"; DEPS="59 67 35 69 31 13"
 WITHP="$CITIES paris"; DP="$DEPS 75"; DW="$DP 92 94"   # Paris: reference value, and rooms in the comparison with the bedroom measurements (step 4); 92 and 94 for weather stations
-mkdir -p work/faces3 data/{bdnb,extraM,ademe,wx,wxh,wxy,wx0405,out,noise,shade,cut,cut13,rank,night,hour,years,day13,daytime,wind,road} work/{lyon,toulouse,marseille,rennes} $O/{survey160,wind,roads,floor,eplus,fig}
+mkdir -p work/faces3 data/{bdnb,extraM,ademe,wx,wxh,wxy,wx0405,out,noise,shade,cut,cut13,building,rank,night,hour,years,day13,daytime,wind,road} work/{lyon,toulouse,marseille,rennes} $O/{survey160,wind,roads,floor,eplus,fig}
 gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC $C/rays.c -o work/lyon/rays.so -lm
 
 # 1. Public data (noise maps, roads, building archives and measurements are downloaded by hand, see DATA_SOURCES.md)
@@ -32,6 +32,7 @@ python3 $C/widen_cnl1.py $D $O $W; python3 $C/widen_sens.py $W $O; python3 $C/va
 cp $O/hour_profile_paris.csv $O/calibration_cnl1.csv $C/../results/
 for c in $CITIES; do n=1300; [ $c = lyon ] && n=2200
   python3 $C/rooms_cut.py $c $n data/cut; python3 $C/rooms_cut.py $c $n data/cut13 f0.13; python3 $C/rooms_rank.py $c $n data/rank hold
+  python3 $C/rooms_building.py $c $n data/building
   for f in f0.02 f0.05 f0.1 f0.13 f0.2 f1; do python3 $C/rooms_night.py $c 900 data/night $f; done
   for v in ref nosun light big; do python3 $C/rooms_hour.py $c 700 data/hour $v; done
   python3 $C/rooms_years.py $c $n data/years data/wxy 2019 2020 2021 2022 2023 2024 2025 2026
@@ -42,6 +43,7 @@ done
 python3 $C/rooms_cut.py lyon 1300 data/cut base; cp data/cut/lyon_base.parquet data/cut13/
 for f in f0.02 f0.05 f0.1 f0.2 f1; do python3 $C/rooms_night.py paris 900 data/night $f; done; python3 $C/cooling_by_co2.py
 for s in cut_summary behaviour_measured states recovery attributes behaviour_heat behaviour_sens day_opening day_summary opening_uncertainty three_openings; do python3 $C/$s.py $O; done
+python3 $C/building_summary.py data/building $O; python3 $C/building_opening.py $O
 python3 $C/states_indep.py $O/window_state_changes_independent.csv; python3 $C/wind_summary.py $O/wind; python3 $C/years_summary.py data/years $O
 for s in behaviour_measured states; do SURVEY=160 python3 $C/$s.py $O/survey160; done; SURVEY=160 python3 $C/states_indep.py $O/survey160/window_state_changes_independent.csv
 python3 $C/uk_model_check.py data/uk17 data/uk21 $O

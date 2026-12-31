@@ -1,6 +1,6 @@
 # Result files
 
-Tables and figures are those of the article (Tables S1-S30 and Figures S1-S5 are in its supplementary material). Version 1.0.0 of this repository used an earlier table numbering. Tables S1, S2 and S11 contain no calculated values from the scripts, and Figures 1, 5a, S2 and S5 are drawn from building and road data that are not included. Numbers of dwellings are rounded in the article.
+Tables and figures are those of the article (Tables S1-S31 and Figures S1-S5 are in its supplementary material). Version 1.0.0 of this repository used an earlier table numbering. Tables S1, S2 and S11 contain no calculated values from the scripts, and Figures 1, 5a, S2 and S5 are drawn from building and road data that are not included. Numbers of dwellings are rounded in the article.
 
 | File | Used in | Script | Content |
 |---|---|---|---|
@@ -23,6 +23,9 @@ Tables and figures are those of the article (Tables S1-S30 and Figures S1-S5 are
 | `sample_representativeness.csv` | Section S6.3 | `attributes.py` | Sample for the indoor temperature simulation compared with all records |
 | `sample_representativeness_by_city.csv` | Section S6.3 | `attributes.py` | Same comparison by city |
 | `lost_cooling_by_city.csv` | Table S29 | `cut_summary.py` | Cooling lost to noise by city |
+| `building_level_cooling.csv` | Section 3.4, Table S31 | `building_summary.py` | Indoor temperature, degree-hours and lost cooling hours when window opening is judged by dwelling and by building, for dwellings without a quiet window in buildings with a façade below 50 dB (`hidden`), all dwellings without a quiet window, and all dwellings |
+| `building_level_opening.csv` | Section 3.4, Table S31 | `building_opening.py` | Overestimate of cooling by the building-level assessment: interval that includes the error of the measured cooling, and the value with survey-based window opening. The values of `step` differ slightly from `building_level_cooling.csv`, because they use the rooms of `rooms_rank.py` |
+| `building_level_sample.csv` | Section S17, Table S31 | `building_summary.py` | Number of sampled dwellings and share of all records for the same groups |
 | `room_cut_summary.csv` | Tables 2 and S8, Fig. S4 | `cut_summary.py` | Room temperature by city, dwelling group and size of the noise reduction (var = opening, sc = scenario) |
 | `behaviour_lyon.csv` | Section S7 | `cut_summary.py` | Lyon: window opening that changes gradually with noise |
 | `behaviour_measured.csv` | Table 2, Figs. 3b and S4 | `behaviour_measured.py` | Room temperature with survey-based window opening |
@@ -141,6 +144,20 @@ Percentages are in %, temperatures and falls in temperature in °C, noise in dB,
 | `model` | way of opening windows: `step` = only quiet windows opened; `measured_c` = survey-based, with 11.3% of dwellings where windows are always closed; `measured_no_c` = survey-based without this share; `line` = linear change with noise |
 | `A`, `B`, `C`, `D` | window state at night: A only quiet windows open; B open-window noise exposure (B1 without, B2 with a window on a quiet side); C closed because of noise; D always closed |
 | `BtoA` and similar | dwellings that change from one state to another |
+
+**Assessment by building** (`building_level_*.csv`)
+
+| Name | Meaning |
+|---|---|
+| `group` | `hidden` = dwellings without a window on a quiet side in buildings with a façade below 50 dB; `no quiet window` = all dwellings without a window on a quiet side; `all` = all sampled dwellings |
+| `measure` | `hw_mean`, `hw_h28`, `hw_dh28` as above; `su_usable` night hours from June to August above 26 °C with cooler outdoor air and a window that can be opened; `su_lost26` the same hours without such a window |
+| `dwelling` | value when only windows on sides below 50 dB are opened (main calculation) |
+| `main`, `one`, `every` | values when window opening is judged by the building: `main` all windows of the `hidden` dwellings are opened; `one` the same with the whole window area on one side (no cross-flow); `every` all dwellings in buildings with a façade below 50 dB open all windows |
+| `*_diff` | difference from `dwelling`; for `hw_mean`, minus the overestimate of cooling |
+| `*_missed_pct` | share of the lost cooling hours (`su_lost26`) that the building-level assessment does not count, % |
+| `gain5_*`, `gain5_*_missed_pct` | benefit of a 5 dB reduction in each assessment, and the share of it that the building-level assessment misses, % |
+| `value`, `sampling_*`, `all_*`, `value_night_f005` | overestimate of cooling on heatwave nights, °C: main opening (5%); interval from resampling buildings (and respondents for `survey`); interval that also includes the error of the measured cooling; value from the rooms used for these intervals |
+| `n_hidden`, `buildings_hidden`, `hidden_records`, `no_quiet_facade_records`, `hidden_weighted` | sampled `hidden` dwellings and their buildings; share of all records that are `hidden`, and share without a window on a quiet side in buildings with no façade below 50 dB, %; weighted share of `hidden` in the sample, % |
 
 **Roads**
 

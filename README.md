@@ -67,5 +67,5 @@ See `CITATION.cff`. DOI of the archive on Zenodo (all versions): https://doi.org
 
 ## Versions
 
-- 1.1.0: adds road rankings by the number of dwellings along noisy roads (`noisy` and `band` in `rank`) to the comparison in four cities, with checks (`roads_robust.py`) and an independent calculation (`check_noisy.py`); Figure 4 and the table numbers follow the current article. The values of version 1.0.0 are unchanged.
+- 1.1.0: adds road rankings by the number of dwellings along noisy roads (`noisy` and `band` in `rank`) to the comparison in four cities, with checks (`roads_robust.py`) and an independent calculation (`check_noisy.py`); adds the error in passive cooling when window opening is judged by the building instead of the dwelling (`rooms_building.py`, `building_summary.py`, `building_opening.py`); Figure 4 and the table numbers follow the current article. The values of version 1.0.0 are unchanged.
 - 1.0.0: first version.

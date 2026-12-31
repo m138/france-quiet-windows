@@ -1,0 +1,8 @@
+city,n,n_hidden,buildings_hidden,hidden_records,no_quiet_facade_records,hidden_weighted
+lille,604,85,72,12.02,7.02,12.02
+strasbourg,758,99,83,12.29,10.86,12.29
+rennes,994,82,69,9.49,2.85,9.49
+lyon,1571,253,234,13.94,5.27,13.94
+toulouse,761,85,76,12.94,20.09,12.94
+marseille,797,76,72,9.54,17.02,9.54
+mean of 6,5485,680,606,11.7,10.52,11.7
